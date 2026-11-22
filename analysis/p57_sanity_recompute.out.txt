@@ -1,0 +1,9 @@
+9 classifier assertions pass
+soundness violations 0
+broken classifier flagged 2000
+Prop3 example 3/5 3/100
+Prop4 example 1/6 1/2
+1/6 1/2
+True True
+neg control q=1: 0.6
+S determined by Z: groups ok True

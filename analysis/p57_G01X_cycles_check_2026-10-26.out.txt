@@ -1,0 +1,17 @@
+C12a diagonal family k=1,2,3,5,10,25 (4-adjacency): claim HOLDS; control FIRED
+  3x3: max one-pixel increase 4, bound violations 0, drop-the-1 control violations 1472
+  3x4: max one-pixel increase 5, bound violations 0, drop-the-1 control violations 13492
+  4x4: max one-pixel increase 8, bound violations 0, drop-the-1 control violations 247744
+  k=3 diagonal: jump 28 vs coefficient-1/2 bound 25
+C12b universal bound 1+(1-1/d)sum a_i <= 1+3/4(F-1), all masks 3x3,3x4,4x4: claim HOLDS; control FIRED
+C12c diagonal jump at k=200 within 1e-2 of 3/4 and below 3/4+1/(4F): claim HOLDS; control FIRED
+C12d draft row family jump (kn+1)/n^2 < 1/2 + 1/n^2, diagonal larger: claim HOLDS; control FIRED
+C19 non-disconnecting deletion / single-component addition changes Lmax by <=1 (all 4x4): claim HOLDS; control FIRED
+C14 endpoint iff; P within grid; examples (t,t)->{0,1}, (t,1-t)->{1/2}: claim HOLDS; control FIRED
+C15 J in [max(0,A+o-q), min(A,o)], sharp; diagonal-free example J=1/(4k): claim HOLDS; control FIRED
+C16 g0*inf q <= inf A <= inf q; A>=g0*o0 attained: claim HOLDS; control FIRED
+C17 projection contains every grid-feasible point (300 random boxes); worked examples: claim HOLDS; control FIRED
+C18 range [U/(U+tu), U/(U+tl)], strictly decreasing: claim HOLDS; control FIRED
+C13 discontinuity contrast = beta under continuous baseline; = beta+delta otherwise: claim HOLDS; control FIRED
+
+ALL CLAIMS HOLD AND ALL CONTROLS FIRED

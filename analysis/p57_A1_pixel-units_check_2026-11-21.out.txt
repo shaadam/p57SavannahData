@@ -1,0 +1,31 @@
+ 1x1  F= 1 max jump  1 px  fraction 1.0000  bound(px) 1.0000
+ 1x2  F= 2 max jump  1 px  fraction 0.5000  bound(px) 0.8750
+ 1x3  F= 3 max jump  2 px  fraction 0.6667  bound(px) 0.8333
+ 1x4  F= 4 max jump  2 px  fraction 0.5000  bound(px) 0.8125
+ 1x5  F= 5 max jump  3 px  fraction 0.6000  bound(px) 0.8000
+ 1x6  F= 6 max jump  3 px  fraction 0.5000  bound(px) 0.7917
+ 1x7  F= 7 max jump  4 px  fraction 0.5714  bound(px) 0.7857
+ 1x8  F= 8 max jump  4 px  fraction 0.5000  bound(px) 0.7812
+ 1x9  F= 9 max jump  5 px  fraction 0.5556  bound(px) 0.7778
+ 1x10 F=10 max jump  5 px  fraction 0.5000  bound(px) 0.7750
+ 1x11 F=11 max jump  6 px  fraction 0.5455  bound(px) 0.7727
+ 1x12 F=12 max jump  6 px  fraction 0.5000  bound(px) 0.7708
+ 1x13 F=13 max jump  7 px  fraction 0.5385  bound(px) 0.7692
+ 1x14 F=14 max jump  7 px  fraction 0.5000  bound(px) 0.7679
+ 1x15 F=15 max jump  8 px  fraction 0.5333  bound(px) 0.7667
+ 1x16 F=16 max jump  8 px  fraction 0.5000  bound(px) 0.7656
+ 2x2  F= 4 max jump  2 px  fraction 0.5000  bound(px) 0.8125
+ 2x3  F= 6 max jump  3 px  fraction 0.5000  bound(px) 0.7917
+ 2x4  F= 8 max jump  4 px  fraction 0.5000  bound(px) 0.7812
+ 2x5  F=10 max jump  5 px  fraction 0.5000  bound(px) 0.7750
+ 2x6  F=12 max jump  6 px  fraction 0.5000  bound(px) 0.7708
+ 2x7  F=14 max jump  7 px  fraction 0.5000  bound(px) 0.7679
+ 2x8  F=16 max jump  8 px  fraction 0.5000  bound(px) 0.7656
+ 3x3  F= 9 max jump  4 px  fraction 0.4444  bound(px) 0.7778
+ 3x4  F=12 max jump  5 px  fraction 0.4167  bound(px) 0.7708
+ 3x5  F=15 max jump  7 px  fraction 0.4667  bound(px) 0.7667
+ 4x4  F=16 max jump  8 px  fraction 0.5000  bound(px) 0.7656
+violations, F in pixels: []
+violations, F = 100 x pixels (negative control, must be nonempty): [(1, 1, 1)]
+grids where eight-neighbour max differs (control, must be nonempty): [(2, 2, 2, 1), (2, 4, 4, 3), (2, 6, 6, 5)]
+RESULT: PASS

@@ -1,0 +1,18 @@
+diag-adjacency gap case (8-neigh, no bridge): 55 (barrier column fully blocks even 8-neighbour)
+PASS P2 bridge: 55 and 111 of 121
+PASS P2 bridge crosses 0.5 with 1/121 Hamming
+PASS mutant (row-only adjacency) fails the 111 check
+PASS P2 U/U == 1 for all nonempty visible sets
+PASS mutant: U/(U+T) with T>0 differs from 1
+PASS P2 U/(U+T) strictly decreasing in T
+PASS P3 sufficient: G>=g0 & O_vis>=o0 => A>=g0*o0, no violation (n=1528)
+PASS mutant: G>=g0 alone does NOT give A>=g0*o0 (violations 146)
+PASS P3 sharp: g0=o0=1/2 attained A=1/4
+PASS P4 [1/6,1/2]
+PASS P4 difference bounds sharp
+PASS mutant: shrinking bound to 5/12 is violated
+PASS P1 observational equivalence beta vs m*
+PASS mutant: a non-deterministic label breaks equivalence
+PASS 14.5 box indeterminate (G interval straddles .5)
+PASS 14.5 joint feasible set gives G>=0.5 definitely (G in [1/2,4/5])
+PASS mutant: A_lo=.2 removes the definiteness
