@@ -1,0 +1,3 @@
+C17 G-projection exact: True   control (swapped endpoints) : False
+C17 A-projection exact: True   control (swapped) : False
+C16 core g0 q <= A <= q: True   control (A >= q/2): False

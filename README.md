@@ -1,25 +1,41 @@
 # Supplement: From Habitat Preference to Landscape Art (p57)
 
-Supplement to Shavit, A. Y., "From Habitat Preference to Landscape Art: The Identification Limits of a Savannah Feature Rule" (preprint). It holds the code behind the numbers and exhaustive checks the paper prints, with each script's captured output. Nothing else: no figures, no figure scripts, no third-party data. The study uses no empirical dataset. Licence: MIT (see LICENSE).
+Version v1.1, 2026-12-03. It matches the manuscript text `p57_preprint-draft.md` at commit `515df35` of the author's project repository.
 
-## Contents
-- `analysis/p57_sanity_recompute.py`: the classifier assertions, the Proposition 3 example (G = 3/5, A = 3/100) and the Proposition 4 example ([1/6, 1/2]).
-- `analysis/p57_16-13_recompute.py`: the 11x11 one-pixel bridge (55 and 111 of 121), monotonicity of the visible ratio, exhaustive Proposition 3 sufficiency, and the Proposition 4 difference bounds.
-- `analysis/p57_prop2_family_check_2026-10-26.py`: the general one-pixel family for Proposition 2 (grids of odd width 2k+1).
-- `analysis/p57_G01X_cycles_check_2026-10-26.py`: the Appendix A exhaustive-mask checks (all masks on 3x3, 3x4, 4x4 grids), the sharp 3/4 diagonal jump, the coupled-interval projections.
-- `analysis/p57_prop4_iff_check_2026-10-26.py`: the Proposition 4 two-frame endpoint condition, necessary and sufficient, exhaustive over 264,350 feasible sets.
-- `analysis/p57_A1_pixel-units_check_2026-11-21.py`: the Appendix A.1 one-pixel bound 3/4 + 1/(4F) with F counted in pixels, exhaustive over every mask and single-pixel flip on every grid of at most 16 pixels. Its negative control (F in calibrated units, pixel area 100) must fail on the 1x1 grid, and does.
-- `analysis/*.out.txt`: captured output of each script.
-- `analysis/p57_G01X_cycles_C16C17_2026-10-26.wl`: Wolfram Language source for the coupled-interval projection claims. Needs Mathematica; not run by `run-all.sh`, and has no captured output.
+Supplement to Shavit, A. Y., "From Habitat Preference to Landscape Art: The Identification Limits of a Savannah Feature Rule" (preprint). It holds the code behind the numbers and exhaustive checks the paper prints, with captured output. It holds no figures, figure scripts or third-party data. The study uses no empirical dataset. Licence: MIT (see LICENSE).
+
+## What each file checks
+
+All files are in `analysis/`. Each `.py` or `.wl` file has its captured output in the `.out.txt` file of the same name.
+
+| File | What it checks | Manuscript place |
+|---|---|---|
+| `p57_sanity_recompute.py` | Interval classification of the picture rule on set cases and 20,000 random cases. The ground and grass example (60% of a 5% ground patch is 3% of the picture). The collection example (prevalence from 1/6 to 1/2) and the two-collection difference bounds. A label fixed by its features is constant at fixed features. | Section 3; Propositions 1, 3 and 4; the example in Figure 3 |
+| `p57_16-13_recompute.py` | The 11 by 11 one-pixel bridge (patches of 55 and 111 pixels out of 121). The two readings of the openness ratio. The grass bound `A >= g0*o0` on every integer area up to 9 pixels. The collection bounds. The absorbed label coefficient. The coupled-measurement example, where the joint set settles the grass ratio and a coordinate box does not. | Section 3; Propositions 1 to 4; Figure 2 numbers |
+| `p57_prop2_family_check_2026-10-26.py` | The one-pixel family on grids of odd width 2k+1, for k = 1, 2, 3, 5 and 10. The script places the barrier in the central column, which is the paper's central-row barrier turned a quarter turn. | Proposition 2 |
+| `p57_G01X_cycles_check_2026-10-26.py` | Lines C12a to C12d: the diagonal-barrier family, the largest one-pixel jump on every 3x3, 3x4 and 4x4 mask, and the comparison with the central-row family. Line C19: pixel edits that move the largest patch by at most one pixel. Line C14: which prevalence values and endpoints are attainable. Line C16: the grass floor. Line C17: the coupled-interval projections on 300 random boxes and two worked cases. Line C18: the openness ratio falls as hidden area grows. | Appendix A.1 to A.4; Proposition 2 |
+| `p57_prop4_iff_check_2026-10-26.py` | The endpoint condition for the difference between two collections, necessary and sufficient, on 264,350 feasible sets, with a case where each collection reaches its extremes and the difference does not. | Proposition 4; Appendix A.3 |
+| `p57_A1_pixel-units_check_2026-11-21.py` | The one-pixel bound 3/4 + 1/(4F), with F counted in pixels, on every mask and single-pixel change on every rectangular grid of at most 16 pixels (one orientation of each shape). | Appendix A.1 |
+| `p57_G01X_cycles_C16C17_2026-10-26.wl` | A second route in Wolfram Language (quantifier elimination, no shared code with the Python files) for the interval statements. | Appendix A.2 and A.4 |
+
+The Python file `p57_G01X_cycles_check_2026-10-26.py` also prints lines C13 and C15. The paper makes no claim from those two lines.
 
 ## Run
-Needs Python 3 with numpy, scipy and sympy. From this folder:
+
+The six Python files need Python 3 with numpy, scipy and sympy. From this folder:
 
     ./run-all.sh
 
-It runs the six Python scripts and compares each output byte for byte with its `.out.txt`; it prints `match` per script and exits 0 only if all six match. Set `PYTHON=/path/to/python3` to choose the interpreter. Cold run from a fresh copy: 55 seconds on a laptop (Python 3 from Anaconda, 2026-11-21). Each script carries negative controls that must fire; the controls are part of the printed output.
+The script runs the six Python files and compares each output byte for byte with its `.out.txt`. It prints `match` per file and exits 0 only if all six match. Set `PYTHON=/path/to/python3` to choose the interpreter. Each file includes negative controls (deliberately wrong claims that the check must reject), and their results are part of the printed output.
 
-cold-run: 1 min (55 s measured from a fresh copy, 2026-11-21)
+The Wolfram file needs Mathematica or Wolfram Engine, and `run-all.sh` does not run it:
+
+    wolframscript -file analysis/p57_G01X_cycles_C16C17_2026-10-26.wl
+
+Each of its three lines should read `True` for the claim and `False` for the control.
+
+cold-run: 1 min (COLDSECONDS s measured from a fresh clone, 2026-12-03; Python 3.8.8 from Anaconda, x86_64, numpy 1.20.1, scipy 1.6.2, sympy 1.8)
 
 ## Provenance
-Every file is copied unchanged from the project repository `shaadam/p57Savannah`: the scripts and outputs from its `checks/` folder (branch `claude/p57-release-repair-2026-11-21`), the licence from its earlier deposit folder `p57_deposit/`. The manuscript text this supplement backs is `p57_preprint-draft.md` on that branch. The check records that interpret each output (with dates, controls and verdicts) are in that repository's `methods-evidence.md`.
+
+The code files and the captured Python outputs are unchanged since release v1.0. Version v1.1 adds the captured output of the Wolfram file (run 2026-12-03) and rewrites this README. Some code comments use the author's internal labels for review rounds. The manuscript and the dated check records are in the author's project repository, which is not part of this supplement.
