@@ -194,8 +194,7 @@ for _ in range(300):
         if (Gl, Gu) != (gl, gu) and not (Gl <= gl): ctrl += 1
     elif Gl <= Gu:
         # projection nonempty but grid found nothing: must be a grid-resolution artefact; check endpoint witness
-        q = qu if Gl * qu >= al else ql
-        if not (al <= Gl * q <= au or al <= Gl * ql <= au or al <= Gl * qu <= au): viol += 1
+        if not ((max(ql, al / Gl) <= min(qu, au / Gl)) if Gl > 0 else al == 0): viol += 1
 rec("C17 projection contains every grid-feasible point (300 random boxes); worked examples", ok and viol == 0, ctrl > 0)
 
 # ---- C18 U/(U+T) range over T in [tl,tu]
