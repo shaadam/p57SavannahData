@@ -1,4 +1,4 @@
-"""B-579 Prop 4 two-frame endpoint condition: necessary, sufficient, or both?
+"""Prop 4 two-frame endpoint condition: necessary, sufficient, or both?
 Claim T: min over feasible joint states K of p_A - p_B equals
   L = y_A/N_A - (y_B+u_B)/N_B  iff  (A-unresolved all 0, B-unresolved all 1) in K;
 symmetric for the max endpoint. Exhaustive over every nonempty K of joint label

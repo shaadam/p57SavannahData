@@ -1,4 +1,4 @@
-(* Second route (Wolfram quantifier elimination) for C17 exactness and C16 equivalence. *)
+(* Second route (Wolfram quantifier elimination) for the interval statements checked in lines C16 and C17 of p57_appendix_checks_2026-10-26.py. *)
 c17 = Resolve[ForAll[{G, ql, qu, al, au}, 0 < ql <= qu && 0 <= al <= au && G >= 0,
    Exists[q, ql <= q <= qu && al <= G q <= au] \[Equivalent] (G qu >= al && G ql <= au)], Reals];
 c17ctrl = Resolve[ForAll[{G, ql, qu, al, au}, 0 < ql <= qu && 0 <= al <= au && G >= 0,

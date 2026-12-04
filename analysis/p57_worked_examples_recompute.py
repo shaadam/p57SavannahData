@@ -1,4 +1,4 @@
-"""Independent recompute of the changed claims in the 16.13 return. Own implementation (union-find, not BFS),
+"""Independent recompute of the worked examples of the paper. Own implementation (union-find, not BFS),
 exact Fractions, real mutant controls (a broken implementation must fail), not false-assertion controls."""
 from fractions import Fraction as Fr
 import itertools, random
@@ -75,13 +75,13 @@ m=lambda z: z[0]+2*z[1]
 same=all(abs((m(z)+1.7*f(z))-((lambda zz: m(zz)+(1.7-0.4)*f(zz))(z)+0.4*f(z)))<1e-12 for z in Zs)
 res['P1 observational equivalence beta vs m*']=same
 res['mutant: a non-deterministic label breaks equivalence']=not all(abs((m(z)+1.7*random.choice([0,1]))-(m(z)+1.7*random.choice([0,1])))<1e-12 for z in Zs)
-# 14.5: rectangular envelope not sharp under coupled G=A/q. G>=0.5 needed. A in[.3,.4], q in[.5,.6] => G=A/q in [.5,.8].
+# coupled-measurement example: rectangular envelope not sharp under coupled G=A/q. G>=0.5 needed. A in[.3,.4], q in[.5,.6] => G=A/q in [.5,.8].
 Alo,Ahi,qlo,qhi=Fr(3,10),Fr(4,10),Fr(5,10),Fr(6,10)
 glo,ghi=Alo/qhi,Ahi/qlo
 box_G=(Fr(4,10),Fr(9,10))  # independent interval for G alone straddles .5 -> box says indeterminate
 joint_G=(max(box_G[0],glo),min(box_G[1],ghi))
-res['14.5 box indeterminate (G interval straddles .5)']=box_G[0]<Fr(1,2)<=box_G[1]
-res['14.5 joint feasible set gives G>=0.5 definitely (G in [%s,%s])'%joint_G]=joint_G[0]>=Fr(1,2)
+res['coupled example: box indeterminate (G interval straddles .5)']=box_G[0]<Fr(1,2)<=box_G[1]
+res['coupled example: joint feasible set gives G>=0.5 definitely (G in [%s,%s])'%joint_G]=joint_G[0]>=Fr(1,2)
 # negative control: if A interval allowed .2, joint would not be definite
 res['mutant: A_lo=.2 removes the definiteness']=max(box_G[0],Fr(2,10)/qhi)<Fr(1,2)
 for k,v in res.items(): print('PASS' if v else 'FAIL',k)

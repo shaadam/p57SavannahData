@@ -1,9 +1,8 @@
-# Independent recompute of the math claims C12-C19 in
-# meta-inbox/P57_preprint-G01-X-CYCLES_RETURN-RAW_2026-10-26.md.
+# Independent recompute of the appendix claims, printed as check lines C12 to C19.
 # Route differs from the return's checker: components by scipy.ndimage.label (4-connectivity structure),
 # exhaustive enumeration over all masks on small grids, exact Fractions.
 # Every check carries a negative control: a wrong claim run through the same code path must FAIL.
-# Interpreter: /usr/local/bin/python3
+# Interpreter: Python 3 with numpy, scipy and sympy (versions in README.md).
 import itertools, random
 from fractions import Fraction as Q
 import numpy as np
@@ -193,7 +192,7 @@ for _ in range(300):
         # control: the coordinate-box claim "feasible G = [gl,gu]" is wrong whenever projection is strictly narrower
         if (Gl, Gu) != (gl, gu) and not (Gl <= gl): ctrl += 1
     elif Gl <= Gu:
-        # projection nonempty but grid found nothing: must be a grid-resolution artefact; check endpoint witness
+        # projection nonempty but the grid found nothing: test exactly that the lower endpoint Gl has a compatible q
         if not ((max(ql, al / Gl) <= min(qu, au / Gl)) if Gl > 0 else al == 0): viol += 1
 rec("C17 projection contains every grid-feasible point (300 random boxes); worked examples", ok and viol == 0, ctrl > 0)
 

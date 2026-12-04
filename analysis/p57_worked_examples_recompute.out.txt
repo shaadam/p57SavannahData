@@ -13,6 +13,6 @@ PASS P4 difference bounds sharp
 PASS mutant: shrinking bound to 5/12 is violated
 PASS P1 observational equivalence beta vs m*
 PASS mutant: a non-deterministic label breaks equivalence
-PASS 14.5 box indeterminate (G interval straddles .5)
-PASS 14.5 joint feasible set gives G>=0.5 definitely (G in [1/2,4/5])
+PASS coupled example: box indeterminate (G interval straddles .5)
+PASS coupled example: joint feasible set gives G>=0.5 definitely (G in [1/2,4/5])
 PASS mutant: A_lo=.2 removes the definiteness
