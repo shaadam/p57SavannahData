@@ -38,7 +38,9 @@ The Wolfram file needs Mathematica or Wolfram Engine, and `run-all.sh` does not 
 
 Each of its three lines should read `True` for the claim and `False` for the control.
 
-The captured output reproduces with Python 3.8.8 from Anaconda (x86_64), numpy 1.20.1, scipy 1.6.2 and sympy 1.8. COLD_RUN_LINE
+The captured output reproduces with Python 3.8.8 from Anaconda (x86_64), numpy 1.20.1, scipy 1.6.2 and sympy 1.8. A cold run of the eight Python files (from a fresh copy of the repository) took 76 seconds on a laptop on 2026-12-04. The six files of v1.1 took 62 seconds on 2026-11-29 and 366 seconds on 2026-12-03, while many other jobs were running.
+
+cold-run: 6 min at most (76 s measured from a fresh copy, 2026-12-04; 366 s for the six v1.1 files on a heavily loaded laptop, 2026-12-03)
 
 ## Provenance
 
