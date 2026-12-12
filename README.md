@@ -1,6 +1,6 @@
 # Supplement: From Habitat Preference to Landscape Art (p57)
 
-Version v1.2, 2026-12-04. It matches the preprint text dated 2026-12-04.
+Version v1.3, 2026-12-12. It matches the preprint text dated 2026-12-11.
 
 Supplement to Shavit, A. Y., "From Habitat Preference to Landscape Art: The Identification Limits of a Savannah Feature Rule" (preprint). It holds the code behind the numbers and exhaustive checks the paper prints, with captured output. It holds no figures, figure scripts or third-party data. The study uses no empirical dataset. Licence: MIT (see LICENSE).
 
@@ -18,6 +18,7 @@ All files are in `analysis/`. Each `.py` or `.wl` file has its captured output i
 | `p57_A1_pixel-units_check_2026-11-21.py` | The one-pixel bound 3/4 + 1/(4F), with F counted in pixels, on every mask and single-pixel change on every rectangular grid of at most 16 pixels (one orientation of each shape). | Appendix A.1 |
 | `p57_A1_exact_change_check.py` | The exact one-pixel change `max(0, 1+M-b)` and the whole-pixel bound `1 - ceil((F-1)/4)/F`, on every mask and every added pixel of every rectangular grid of at most 16 pixels (2,449,889 additions). Standard library only. | Appendix A.1 |
 | `p57_trees_and_eligibility_check.py` | With three trees, `D` takes only the values 0, 1/3 and 1, and `D >= 0.50` holds exactly when all three crowns stand apart (all 8 touching patterns). Unresolved units that prove ineligible keep the prevalence inside `y/J` to `(y+u)/J` (every integer case with `J` up to 12). Standard library only. | Section 3; Proposition 4 |
+| `p57_crown_and_setvalued_check.py` | Crown separation: the values the share of separate crowns `D` can take among two to seven trees (every contact pattern), how one added contact or one added separate tree moves it, and the four-tree example of Section 3 (one touching pair and one separate crown give 1/3; a fourth separate tree gives 1/2). Set-valued masks: the largest open patch, `D` and the grass ratio `G` lie between their values on the confirmed and the possible versions, on every confirmed and possible mask of a 3 by 3 and a 2 by 4 grid, every contact set among four trees and every assignment of allowed states to five pixels; the Figure 2 mask with its central pixel uncertain gives 55/121 to 111/121. Standard library only, exact fractions. | Section 3; Section 5; Appendix A.5 and A.6 |
 | `p57_interval_projections_2026-10-26.wl` | A second route in Wolfram Language (quantifier elimination, no shared code with the Python files) for the interval statements of lines C16 and C17. | Appendix A.2 and A.4 |
 
 The Python file `p57_appendix_checks_2026-10-26.py` also prints lines C13 and C15. The paper makes no claim from those two lines.
@@ -30,7 +31,7 @@ The Python files need Python 3 with numpy, scipy and sympy. From this folder:
 
     ./run-all.sh
 
-The script runs the eight Python files and compares each output byte for byte with its `.out.txt`. It prints `match` per file and exits 0 only if all eight match. Set `PYTHON=/path/to/python3` to choose the interpreter. Each file includes negative controls (deliberately wrong claims that the check must reject), and their results are part of the printed output.
+The script runs the nine Python files and compares each output byte for byte with its `.out.txt`. It prints `match` per file and exits 0 only if all nine match. Set `PYTHON=/path/to/python3` to choose the interpreter. Each file includes negative controls (deliberately wrong claims that the check must reject), and their results are part of the printed output.
 
 The Wolfram file needs Mathematica or Wolfram Engine, and `run-all.sh` does not run it:
 

@@ -1,0 +1,25 @@
+PASS A5 spectrum N=2: {0..N-2, N}
+PASS A5 spectrum N=3: {0..N-2, N}
+PASS A5 spectrum N=4: {0..N-2, N}
+PASS A5 spectrum N=5: {0..N-2, N}
+PASS A5 spectrum N=6: {0..N-2, N}
+PASS A5 spectrum N=7: {0..N-2, N}
+PASS A5 star construction attains every k<=N-2 for N=2..7
+CONTROL FIRED A5 wrong spectrum includes N-1
+PASS A5 one-contact drop in {0,1/N,2/N}, N=2..5 exhaustive
+CONTROL FIRED A5 wrong claim: drop never exceeds 1/N
+PASS A5 added separate tree never lowers D (N=2..7)
+PASS A5 witness: N=3 one contact D=1/3; add separate tree D=1/2
+CONTROL FIRED A5 wrong witness: the fourth tree leaves D below 1/2
+PASS A5 smallest N>=3 with a contact and D>=1/2 is N=4
+PASS A6 patch envelope extrema at M-/M+, all 19683 envelopes on 3x3
+PASS A6 patch envelope extrema at M-/M+, all 6561 envelopes on 2x4
+CONTROL FIRED A6 wrong claim: minimum at M+ (2x2)
+PASS A6 Figure 2 mask, central pixel doubtful: 55/121 to 111/121
+PASS A6 contact envelope: D(E+) <= D <= D(E-), all 729 4-tree envelopes
+CONTROL FIRED A6 wrong direction: maximum at E+
+PASS A6 G greedy extrema (max H>X>B, min B>X>H), all 15783 5-pixel option patterns
+CONTROL FIRED A6 wrong order (max H>B>X)
+CONTROL FIRED A6 without a forced ground pixel G is always defined
+PASS A6 example: two H, one B, three free pixels: G in [1/3, 5/6]
+FAILURES: 0
