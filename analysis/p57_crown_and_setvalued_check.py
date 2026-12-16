@@ -22,7 +22,7 @@ def iso(n, es):
     ends = {v for e in es for v in e}
     return n - len(ends)
 
-# ---------- A.5 (1): attainable isolated counts, N = 2..7, every simple graph
+# ---------- crown separation (1): attainable isolated counts, N = 2..7, every simple graph
 spectra = {}
 for n in range(2, 8):
     edges = list(combinations(range(n), 2))
@@ -30,7 +30,7 @@ for n in range(2, 8):
     for bits in range(1 << len(edges)):
         vals.add(iso(n, [e for j, e in enumerate(edges) if (bits >> j) & 1]))
     spectra[n] = vals
-    ok(f"A5 spectrum N={n}: {{0..N-2, N}}", vals == set(range(n - 1)) | {n})
+    ok(f"crowns spectrum N={n}: {{0..N-2, N}}", vals == set(range(n - 1)) | {n})
 # star construction attains every k <= N-2
 for n in range(2, 8):
     for k in range(n - 1):
@@ -38,11 +38,11 @@ for n in range(2, 8):
         star = [(rest[0], v) for v in rest[1:]]
         ok_star = iso(n, star) == k
         if not ok_star:
-            ok(f"A5 star N={n} k={k}", False)
-ok("A5 star construction attains every k<=N-2 for N=2..7", all(True for _ in [0]) and not any(f.startswith("A5 star") for f in fails))
-control("A5 wrong spectrum includes N-1", any((n - 1) in spectra[n] for n in spectra))
+            ok(f"crowns star N={n} k={k}", False)
+ok("crowns star construction attains every k<=N-2 for N=2..7", all(True for _ in [0]) and not any(f.startswith("crowns star") for f in fails))
+control("crowns wrong spectrum includes N-1", any((n - 1) in spectra[n] for n in spectra))
 
-# ---------- A.5 (2): one added contact lowers D by 0, 1/N or 2/N (exhaustive N <= 5)
+# ---------- crown separation (2): one added contact lowers D by 0, 1/N or 2/N (exhaustive N <= 5)
 drops_seen = set()
 bad = 0
 for n in range(2, 6):
@@ -57,28 +57,28 @@ for n in range(2, 6):
             drops_seen.add(drop)
             if drop not in (0, 1, 2):
                 bad += 1
-ok("A5 one-contact drop in {0,1/N,2/N}, N=2..5 exhaustive", bad == 0 and drops_seen == {0, 1, 2})
-control("A5 wrong claim: drop never exceeds 1/N", 2 not in drops_seen)
+ok("crowns one-contact drop in {0,1/N,2/N}, N=2..5 exhaustive", bad == 0 and drops_seen == {0, 1, 2})
+control("crowns wrong claim: drop never exceeds 1/N", 2 not in drops_seen)
 
-# ---------- A.5 (3): adding a separate tree maps k/N to (k+1)/(N+1), never lowers D
+# ---------- crown separation (3): adding a separate tree maps k/N to (k+1)/(N+1), never lowers D
 bad = 0
 for n in range(2, 8):
     for k in sorted(spectra[n]):
         new = Fr(k + 1, n + 1)
         if new < Fr(k, n):
             bad += 1
-ok("A5 added separate tree never lowers D (N=2..7)", bad == 0)
-ok("A5 witness: N=3 one contact D=1/3; add separate tree D=1/2",
+ok("crowns added separate tree never lowers D (N=2..7)", bad == 0)
+ok("crowns witness: N=3 one contact D=1/3; add separate tree D=1/2",
    Fr(iso(3, [(0, 1)]), 3) == Fr(1, 3) and Fr(iso(4, [(0, 1)]), 4) == Fr(1, 2))
-control("A5 wrong witness: the fourth tree leaves D below 1/2", Fr(iso(4, [(0, 1)]), 4) < Fr(1, 2))
+control("crowns wrong witness: the fourth tree leaves D below 1/2", Fr(iso(4, [(0, 1)]), 4) < Fr(1, 2))
 # smallest N >= 3 with at least one contact that meets D >= 1/2
 smallest = None
 for n in range(3, 8):
     if any(Fr(k, n) >= Fr(1, 2) for k in spectra[n] if k <= n - 2):
         smallest = n; break
-ok("A5 smallest N>=3 with a contact and D>=1/2 is N=4", smallest == 4)
+ok("crowns smallest N>=3 with a contact and D>=1/2 is N=4", smallest == 4)
 
-# ---------- A.6 (1): largest patch monotone; envelope extrema at M- and M+ (all 2x4 envelopes)
+# ---------- set-valued masks (1): largest patch monotone; envelope extrema at M- and M+ (all 2x4 envelopes)
 def largest(mask, h, w):
     cells = {i for i in range(h * w) if mask >> i & 1}
     best = 0
@@ -116,20 +116,20 @@ def envelope_check(h, w):
 
 for h, w in ((3, 3), (2, 4)):
     n, bad, _ = envelope_check(h, w)
-    ok(f"A6 patch envelope extrema at M-/M+, all {n} envelopes on {h}x{w}", bad == 0)
+    ok(f"set-valued patch envelope extrema at M-/M+, all {n} envelopes on {h}x{w}", bad == 0)
 # control: claim "minimum at M+" must fail on some envelope
 n, bad, wrong = envelope_check(2, 2)
-control("A6 wrong claim: minimum at M+ (2x2)", wrong == 0)  # fires when some envelope violates it
+control("set-valued wrong claim: minimum at M+ (2x2)", wrong == 0)  # fires when some envelope violates it
 # bridge example
 h = w = 11; g = 0
 for r in range(h):
     if r != 5:
         for c in range(w):
             g |= 1 << (r * w + c)
-ok("A6 11 by 11 bridge mask, central pixel doubtful: 55/121 to 111/121",
+ok("set-valued 11 by 11 bridge mask, central pixel doubtful: 55/121 to 111/121",
    largest(g, h, w) == 55 and largest(g | 1 << 60, h, w) == 111)
 
-# ---------- A.6 (2): D antitone in contacts with fixed trees (all 4-tree envelopes)
+# ---------- set-valued masks (2): D antitone in contacts with fixed trees (all 4-tree envelopes)
 n = 4; edges = list(combinations(range(n), 2)); bad = 0; cnt = 0; wrong = 0
 for states in product((0, 1, 2), repeat=len(edges)):
     forced = [edges[i] for i, v in enumerate(states) if v == 1]
@@ -142,10 +142,10 @@ for states in product((0, 1, 2), repeat=len(edges)):
     if max(ds) != Fr(iso(n, forced + opt), n):   # planted claim 'maximum at E+' violated here
         wrong += 1
     cnt += 1
-ok(f"A6 contact envelope: D(E+) <= D <= D(E-), all {cnt} 4-tree envelopes", bad == 0)
-control("A6 wrong direction: maximum at E+", wrong == 0)
+ok(f"set-valued contact envelope: D(E+) <= D <= D(E-), all {cnt} 4-tree envelopes", bad == 0)
+control("set-valued wrong direction: maximum at E+", wrong == 0)
 
-# ---------- A.6 (3): G bounds by greedy order, independent options, at least one forced ground pixel
+# ---------- set-valued masks (3): G bounds by greedy order, independent options, at least one forced ground pixel
 opts = [frozenset(s) for k in range(1, 4) for s in combinations("XBH", k)]
 def G(seq):
     L = sum(x != "X" for x in seq)
@@ -163,13 +163,13 @@ def check_G(npix, max_order, min_order):
         cnt += 1
     return cnt, bad
 cnt, bad = check_G(5, "HXB", "BXH")
-ok(f"A6 G greedy extrema (max H>X>B, min B>X>H), all {cnt} 5-pixel option patterns", bad == 0)
+ok(f"set-valued G greedy extrema (max H>X>B, min B>X>H), all {cnt} 5-pixel option patterns", bad == 0)
 cnt2, bad2 = check_G(4, "HBX", "BHX")
-control("A6 wrong order (max H>B>X)", bad2 == 0)
+control("set-valued wrong order (max H>B>X)", bad2 == 0)
 # dropping forced-ground: some completion leaves G undefined
 undefined = any(G(v) is None for po in product(opts, repeat=2) for v in product(*po))
-control("A6 without a forced ground pixel G is always defined", not undefined)
-ok("A6 example: two H, one B, three free pixels: G in [1/3, 5/6]",
+control("set-valued without a forced ground pixel G is always defined", not undefined)
+ok("set-valued example: two H, one B, three free pixels: G in [1/3, 5/6]",
    min(G(v) for v in product("H", "H", "B", "XBH", "XBH", "XBH")) == Fr(1, 3)
    and max(G(v) for v in product("H", "H", "B", "XBH", "XBH", "XBH")) == Fr(5, 6))
 

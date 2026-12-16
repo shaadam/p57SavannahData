@@ -22,7 +22,7 @@ pr["W02 readings agree (O=1) iff T=0", r[ForAll[{u, t}, u > 0 && t >= 0, Equival
 pr["W02 CONTROL agree iff T<=U", r[ForAll[{u, t}, u > 0 && t >= 0, Equivalent[u/(u + t) == 1, t <= u]]]];
 pr["W02 second reading V/V==1 for V>0", r[ForAll[v, v > 0, v/v == 1]]];
 
-(* W03 Proposition 2 family and A.1 *)
+(* W03 Proposition 2 family and the one-pixel bound *)
 w = 2 k + 1;
 pr["W03 central-row: (2kw+1 - kw)/w^2 == (kw+1)/w^2, ratio kw+1, at k=5: 55,111,56/121", Simplify[(2 k w + 1 - k w)/w^2 == (k w + 1)/w^2] && Simplify[((k w + 1)/w^2)/(1/w^2) == k w + 1] && ({k w, 2 k w + 1, (k w + 1)/w^2} /. k -> 5) == {55, 111, 56/121}];
 pr["W03 CONTROL at k=5 jump 55/121", ((k w + 1)/w^2 /. k -> 5) == 55/121];
@@ -37,7 +37,7 @@ pr["W03 whole-pixel bound 1-c/F <= 3/4+1/(4F) for c>=(F-1)/4", r[ForAll[{ff, cc}
 pr["W03 integer chain 1+M-ceil(M/d) <= F-ceil((F-1)/4), F<=150", And @@ Flatten@Table[1 + mm - Ceiling[mm/d] <= ff - Ceiling[(ff - 1)/4], {ff, 1, 150}, {mm, 0, ff - 1}, {d, 1, 4}]];
 pr["W03 CONTROL chain one pixel tighter", And @@ Flatten@Table[1 + mm - Ceiling[mm/d] <= ff - Ceiling[(ff - 1)/4] - 1, {ff, 2, 150}, {mm, 0, ff - 1}, {d, 1, 4}]];
 
-(* W04 Proposition 3 and A.2 *)
+(* W04 Proposition 3 and the grass floor *)
 pr["W04 A=(H/L)(L/F)=H/F", Simplify[(hh/ll) (ll/ff) == hh/ff, ll != 0 && ff != 0]];
 pr["W04 floor: G>=g0, O_visible>=o0, O_visible<=q => A>=g0 o0", r[ForAll[{g0, o0, g, o, q, a}, 0 < g0 <= g <= 1 && 0 < o0 <= o <= q <= 1 && a == g q, a >= g0 o0]]];
 pr["W04 CONTROL drop O_visible<=q", r[ForAll[{g0, o0, g, o, q, a}, 0 < g0 <= g <= 1 && 0 < o0 <= o <= 1 && 0 < q <= 1 && a == g q, a >= g0 o0]]];
@@ -64,7 +64,7 @@ pr["W05 CONTROL Manski lower with k0=1/2", Simplify[(y/(y + n)) ((y + n)/(y + n 
 pr["W05 illustration 2,6,4: 1/6 and 1/2", {2/12, 6/12} == {1/6, 1/2} && Round[100*1/6] == 17];
 pr["W05 CONTROL illustration lower 1/4", 2/12 == 1/4];
 
-(* W06 A.4 projection, witness, Step 2 construction, Step 1 convexity *)
+(* W06 coupled-interval projection, witness, Step 2 construction, Step 1 convexity *)
 par = 0 < ql <= qu && 0 <= al <= au && 0 <= gl <= gu;
 compG = Exists[{q, a}, ql <= q <= qu && al <= a <= au && a == g q];
 compA = Exists[{q, g}, gl <= g <= gu && ql <= q <= qu && a == g q];

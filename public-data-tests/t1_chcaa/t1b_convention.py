@@ -1,7 +1,7 @@
 """P57 test 1b: does the adjacency convention or the resolution move the largest-patch statistic on real tree masks?
 Same 500-painting sample as t1 (seed 57).  Per painting with N>=1: LP under four-neighbour (LP4) and
 eight-neighbour (LP8) adjacency, region counts under each, and LP4 at half resolution (every second pixel).
-Control: on the A.1 diagonal family (k=5) LP8/LP4 must be 100/25 (eight-neighbour joins the four triangles of
+Control: on the diagonal family (k=5) LP8/LP4 must be 100/25 (eight-neighbour joins the four triangles of
 k^2=25 through their corner contacts, without the barrier centre; the first run expected 101 and the control stopped it);
 on a solid disc LP8 must equal LP4.
 Usage: python -I t1b_convention.py <parquet> <outdir> [n_sample] [seed]

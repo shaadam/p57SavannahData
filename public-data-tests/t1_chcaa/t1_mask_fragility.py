@@ -19,7 +19,7 @@ Per painting:
   tree half        N>=3, 0.05<=C<=0.40, D>=0.50 (legacy thresholds; investigator-chosen, not validated)
 
 Controls (each must fire, see main()):
-  synthetic masks with known answers (the 11 by 11 bridge 56/121, A.1 diagonal family (3k^2+1)/(2k+1)^2,
+  synthetic masks with known answers (the 11 by 11 bridge 56/121, the diagonal family (3k^2+1)/(2k+1)^2,
   three-disc D values 1, 1/3, 0); a pixel-shuffled union (same C, no spatial structure) and a
   roll-shuffled arrangement (each instance moved by a random toroidal shift) that must change the statistics.
 
@@ -46,7 +46,7 @@ def label4(m):
 
 
 def max_one_pixel_gain(m):
-    """Exact largest rise in the largest-patch pixel count from adding one pixel (A.1: max(0,1+M-b))."""
+    """Exact largest rise in the largest-patch pixel count from adding one pixel (the exact one-pixel formula max(0,1+M-b))."""
     lab, n, sizes = label4(m)
     b = int(sizes.max()) if n else 0
     p = np.pad(lab, 1)
@@ -168,7 +168,7 @@ def synthetic_controls():
     w = 11; g = np.ones((w, w), bool); g[5, :] = False
     gain, _ = max_one_pixel_gain(g)
     res["fig2_gain"] = (gain, 56, gain == 56)
-    # A.1 diagonal family k=5, width 11: four triangles of k^2 pixels; gain 3k^2+1 = 76
+    # the diagonal family k=5, width 11: four triangles of k^2 pixels; gain 3k^2+1 = 76
     k = 5; w = 2 * k + 1; g = np.ones((w, w), bool)
     for i in range(w):
         g[i, i] = False; g[i, w - 1 - i] = False
