@@ -120,7 +120,9 @@ out["B_exhaustive"] = exh
 ps = np.round(np.arange(0.30, 0.9001, 0.02), 4)
 rand = {}
 mism, planted_mism, total = 0, 0, 0
-for n, R in ((64, 100), (128, 50), (256, 20)):
+# 1,000 masks per width since v1.6 (was 100, 50 and 20, too few for a stable mean at width 256).
+# Seeds unchanged, so the earlier masks are the first ones of each stream.
+for n, R in ((64, 1000), (128, 1000), (256, 1000)):
     rng = np.random.default_rng(57000 + n)
     g4 = np.zeros((R, len(ps))); g8 = np.zeros((R, len(ps)))
     for r in range(R):
@@ -140,6 +142,7 @@ for n, R in ((64, 100), (128, 50), (256, 20)):
                    mean8=m8.tolist(), peak4=pk4, peak8=pk8, max_mean4=float(m4.max()),
                    at045=float(m4[np.argmin(abs(ps - 0.44))]), at080=float(m4[np.argmin(abs(ps - 0.80))]))
     print(f"C random n={n} reps={R}: four-neighbour mean rise peaks at p={pk4:.2f} with {m4.max():.4f} of the picture "
+          f"(standard error {rand[n]['se4'][int(np.argmax(m4))]:.4f}) "
           f"(at p=0.44: {rand[n]['at045']:.5f}; at p=0.80: {rand[n]['at080']:.5f}); "
           f"CONTROL eight-neighbour peak p={pk8:.2f} outside [0.55,0.65]: {not (0.55 <= pk8 <= 0.65)}")
 print(f"  cross-code: t1 logic vs round-2 analyse() mismatches {mism} of {total} masks (must be 0); "

@@ -4,8 +4,8 @@ B exhaustive 2x2 (16 masks): max one-pixel rise 2 of 4 pixels = 0.5000; bound 3/
 B exhaustive 3x3 (512 masks): max one-pixel rise 4 of 9 pixels = 0.4444; bound 3/4+1/(4F) holds: True; attained: False
 B exhaustive 4x4 (65536 masks): max one-pixel rise 8 of 16 pixels = 0.5000; bound 3/4+1/(4F) holds: True; attained: False
   CONTROL wrong bound 1/4+1/(4F) broken on some grid: True (must be True)
-C random n=64 reps=100: four-neighbour mean rise peaks at p=0.58 with 0.0807 of the picture (at p=0.44: 0.00835; at p=0.80: 0.00108); CONTROL eight-neighbour peak p=0.40 outside [0.55,0.65]: True
-C random n=128 reps=50: four-neighbour mean rise peaks at p=0.60 with 0.0745 of the picture (at p=0.44: 0.00277; at p=0.80: 0.00032); CONTROL eight-neighbour peak p=0.42 outside [0.55,0.65]: True
-C random n=256 reps=20: four-neighbour mean rise peaks at p=0.60 with 0.0735 of the picture (at p=0.44: 0.00077; at p=0.80: 0.00013); CONTROL eight-neighbour peak p=0.40 outside [0.55,0.65]: True
+C random n=64 reps=1000: four-neighbour mean rise peaks at p=0.60 with 0.0784 of the picture (standard error 0.0016) (at p=0.44: 0.00852; at p=0.80: 0.00108); CONTROL eight-neighbour peak p=0.40 outside [0.55,0.65]: True
+C random n=128 reps=1000: four-neighbour mean rise peaks at p=0.60 with 0.0674 of the picture (standard error 0.0015) (at p=0.44: 0.00268; at p=0.80: 0.00037); CONTROL eight-neighbour peak p=0.40 outside [0.55,0.65]: True
+C random n=256 reps=1000: four-neighbour mean rise peaks at p=0.60 with 0.0563 of the picture (standard error 0.0015) (at p=0.44: 0.00079; at p=0.80: 0.00012); CONTROL eight-neighbour peak p=0.40 outside [0.55,0.65]: True
   cross-code: t1 logic vs round-2 analyse() mismatches 0 of 465 masks (must be 0); CONTROL planted no-dedup error mismatches 465 of 465 (must be > 0)
 D real tree masks (CHCAA shard 4, N>=1): 298 paintings; median rise 1.02e-06, max 0.1339; >=0.01 in 21, >=0.05 in 5, >=0.10 in 1; F from 203500 to 2127000 pixels
