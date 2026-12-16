@@ -1,0 +1,42 @@
+{
+ "dutch_paintings": 196,
+ "date_status": {
+  "eligible": 126,
+  "out": 67,
+  "unresolved": 3
+ },
+ "date_eligible": 126,
+ "theme": {
+  "J": 10,
+  "with_image": 10,
+  "with_open_image": 10
+ },
+ "browse": {
+  "J": 30,
+  "with_image": 30,
+  "with_open_image": 30
+ },
+ "title": {
+  "J": 23,
+  "with_image": 23,
+  "with_open_image": 23
+ },
+ "keyword": {
+  "J": 7,
+  "with_image": 7,
+  "with_open_image": 7
+ },
+ "union": 41,
+ "intersection": 0,
+ "pairwise_overlap": {
+  "theme&title": 7,
+  "browse&theme": 3,
+  "browse&title": 16,
+  "browse&keyword": 5,
+  "keyword&theme": 1,
+  "keyword&title": 6
+ },
+ "control_definitions_differ": true,
+ "control_shuffled_title_overlap_with_theme": 4,
+ "control_shuffle_fires": true
+}

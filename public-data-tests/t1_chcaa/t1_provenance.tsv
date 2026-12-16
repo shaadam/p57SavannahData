@@ -1,0 +1,2 @@
+source	revision	file	bytes	sha256	fetched_from	recorded_in
+CHCAA chcaa/CHR_detection_trees	33dadf17fe327861b2e30b98a45222d14b930c84	train-00004-of-00006.parquet	198508110	25532e7f117ce19373da37dbb3eb00c750e1cc0efa7a71ba990746ca00c50eef	https://huggingface.co/datasets/chcaa/CHR_detection_trees/resolve/main/data/train-00004-of-00006.parquet	checks/d57_1212x/p57_d57_third-party-provenance.tsv row 1 (full revision, bytes, sha256); FETCH_LIST.md row 26 (short revision 33dadf1)

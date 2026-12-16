@@ -1,0 +1,4 @@
+paintings with N>=1: 298
+region count, four- vs eight-neighbour: median 8 vs 7; fewer regions under eight in 54
+LP8 above LP4 in 30; by >=10% of LP4 in 17, >=50% in 5; largest LP8-LP4 0.0956 of the picture
+half resolution: |LP4_half-LP4|/LP4 median 0.001; >=10% in 24, >=50% in 7; region count changes in 138

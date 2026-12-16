@@ -1,0 +1,103 @@
+{
+ "rows": {
+  "objects": 146630,
+  "published_images": 129980,
+  "object_associations": 30388,
+  "objects_terms": 571013
+ },
+ "relationship_values": {
+  "inseparable": 17102,
+  "separable": 13286
+ },
+ "isvirtual_values": {
+  "0": 146294,
+  "1": 336
+ },
+ "accessioned_values": {
+  "1": 146630
+ },
+ "units_all": 129192,
+ "S0 all paintings": {
+  "J": 4424,
+  "eligibility_unresolved": 0,
+  "with_image": 4058,
+  "with_open_image": 2912,
+  "more_than_one_image": 71,
+  "no_image": 366,
+  "image_rows": 4138,
+  "image_rows_per_unit": 0.9353526220614828
+ },
+ "S1 Dutch landscape paintings 1640-1680": {
+  "J": 10,
+  "eligibility_unresolved": 0,
+  "with_image": 10,
+  "with_open_image": 10,
+  "more_than_one_image": 0,
+  "no_image": 0,
+  "image_rows": 10,
+  "image_rows_per_unit": 1.0
+ },
+ "S2 Chinese landscapes 1700-1750 (any classification)": {
+  "J": 0,
+  "eligibility_unresolved": 0,
+  "with_image": 0,
+  "with_open_image": 0,
+  "more_than_one_image": 0,
+  "no_image": 0,
+  "image_rows": 0,
+  "image_rows_per_unit": null
+ },
+ "S3 Japanese landscape prints 1830-1860": {
+  "J": 2,
+  "eligibility_unresolved": 0,
+  "with_image": 2,
+  "with_open_image": 2,
+  "more_than_one_image": 0,
+  "no_image": 0,
+  "image_rows": 2,
+  "image_rows_per_unit": 1.0
+ },
+ "Chinese artist units, any date": {
+  "all": 276,
+  "landscape theme": 1,
+  "by classification": {
+   "Decorative Art": 240,
+   "Print": 16,
+   "Photograph": 14,
+   "Sculpture": 2,
+   "Painting": 2,
+   "Volume": 1
+  }
+ },
+ "Japanese artist units, any date": {
+  "all": 712,
+  "landscape theme": 3,
+  "by classification": {
+   "Print": 411,
+   "Photograph": 105,
+   "Drawing": 96,
+   "Portfolio": 59,
+   "Technical Material": 23,
+   "Painting": 5
+  }
+ },
+ "control_rows_as_units_differs": true,
+ "control_image_first_frame_differs": true,
+ "positive_record": {
+  "title": "Woman Holding a Balance",
+  "attribution": "Johannes Vermeer",
+  "classification": "Painting",
+  "nat": "Dutch",
+  "begin": 1664.0,
+  "end": 1664.0,
+  "in_S1": false,
+  "landscape": false,
+  "n_img": 1,
+  "n_open": 1
+ },
+ "control_positive_record": true,
+ "control_planted_absent": true,
+ "criterion_a_painting_without_image_exists": true,
+ "criterion_b_S1_J_at_least_12": false,
+ "verdict": "NO-GO"
+}

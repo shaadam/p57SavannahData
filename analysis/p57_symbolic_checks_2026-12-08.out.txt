@@ -1,0 +1,53 @@
+W01 reparametrization identity: True
+W01 restricted additive model rows z=1/4,1/2,3/4: det -1/4, rank 3: True
+W01 CONTROL two rows give rank 3: False
+W01 CONTROL unrestricted m: beta pinned (distinct beta give distinct predictors for every m): False
+W02 strict decrease in T: True
+W02 CONTROL equal O at two T: False
+W02 O>=1/2 iff T<=U: True
+W02 CONTROL O>=1/2 iff T<=2U: False
+W02 cutoff fixed for all compatible T in [0,B] iff B<=U: True
+W02 unresolved (some T<=U, some T>U in [0,B]) iff B>U: True
+W02 CONTROL unresolved iff B>=U: False
+W02 readings agree (O=1) iff T=0: True
+W02 CONTROL agree iff T<=U: False
+W02 second reading V/V==1 for V>0: True
+W03 central-row: (2kw+1 - kw)/w^2 == (kw+1)/w^2, ratio kw+1, at k=5: 55,111,56/121: True
+W03 CONTROL at k=5 jump 55/121: False
+W03 limits: central-row 1/2, diagonal 3/4: True
+W03 CONTROL diagonal limit 1/2: False
+W03 diagonal jump (4k^2+1-k^2)/(2k+1)^2 == (3k^2+1)/(2k+1)^2 and <= 3/4+1/(4(2k+1)^2) for k>=1: True
+W03 averaging bound: 1+(1-1/d)S <= 1+(3/4)(F-1) for 1<=d<=4, 0<=S<=F-1: True
+W03 CONTROL d<=5 allowed: False
+W03 (1+(3/4)(F-1))/F == 3/4+1/(4F): True
+W03 exact local change Max[b,1+M]-b == Max[0,1+M-b]: True
+W03 whole-pixel bound 1-c/F <= 3/4+1/(4F) for c>=(F-1)/4: True
+W03 integer chain 1+M-ceil(M/d) <= F-ceil((F-1)/4), F<=150: True
+W03 CONTROL chain one pixel tighter: False
+W04 A=(H/L)(L/F)=H/F: True
+W04 floor: G>=g0, O_visible>=o0, O_visible<=q => A>=g0 o0: True
+W04 CONTROL drop O_visible<=q: False
+W04 floor attained (g=g0, q=o=o0): True
+W04 CONTROL floor+1/100 at 1/2,1/2: False
+W04 g0 q<=A<=q: True
+W04 lower bound on q iff lower bound on A (A in [g0 q, q]): True
+W04 numbers 3/5*1/20 == 3/100; 1/2*1/2 == 1/4: True
+W04 CONTROL 3/5*1/20 == 3/10: False
+W05 bounds with e ineligible unresolved units: True
+W05 CONTROL positives range over all u units: False
+W05 CONTROL upper bound (y+u-1)/J: False
+W05 two-frame outer bounds: True
+W05 CONTROL two-frame lower bound y1/J1-y2/J2: False
+W05 Manski bound with 0/1 outcome equals [y/J,(y+u)/J]: True
+W05 CONTROL Manski lower with k0=1/2: False
+W05 illustration 2,6,4: 1/6 and 1/2: True
+W05 CONTROL illustration lower 1/4: False
+W06 compatible G == [gl,gu] cap [al/qu, au/ql]: True
+W06 compatible A == [al,au] cap [gl ql, gu qu]: True
+W06 CONTROL endpoint al/ql: False
+W06 witness q=1/2, A=3/10 gives G=3/5: g == 3/5
+W06 Step 2 construction G=max(gl,A/qu), q=A/G satisfies both intervals for A>0 in [gl ql, gu qu]: True
+W06 CONTROL construction G=gl: False
+W06 Step 1 convexity of a closed interval: True
+W06 CONTROL non-convex acceptance [0,1] cup [2,3]: False
+MESSAGES: {}

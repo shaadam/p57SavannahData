@@ -1,0 +1,23 @@
+D1: 90 of 279 (32 percent)
+D2: 128 of 279 (46 percent)
+D3: 149 of 279 (53 percent)
+D_any: 149 of 279 (53 percent)
+C1: 8 of 298 (3 percent)
+C2: 17 of 298 (6 percent)
+C3: 26 of 298 (9 percent)
+N1: 0 of 298 (0 percent)
+N2: 0 of 298 (0 percent)
+N3: 0 of 298 (0 percent)
+half1: 71 of 298 (24 percent)
+half2: 101 of 298 (34 percent)
+half3: 116 of 298 (39 percent)
+half_any: 119 of 298 (40 percent)
+tree half positive at baseline: 89 of 298
+  cross-check erode1: summary D 53 C 4 half 43; recount 53 4 43: True
+  cross-check erode2: summary D 74 C 10 half 63; recount 74 10 63: True
+  cross-check erode3: summary D 81 C 15 half 71; recount 81 15 71: True
+  cross-check dilate1: summary D 37 C 4 half 28; recount 37 4 28: True
+  cross-check dilate2: summary D 54 C 7 half 39; recount 54 7 39: True
+  cross-check dilate3: summary D 68 C 11 half 48; recount 68 11 48: True
+CROSS-CHECK all six edit kinds agree with t1_summary.txt: True
+CONTROL wrong denominator (all 500 paintings, undefined D as 0): 90 flips over 500; differs from 90 of 279 as a share: True

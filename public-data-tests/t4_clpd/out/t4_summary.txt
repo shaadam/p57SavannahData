@@ -1,0 +1,24 @@
+TEST 4, CLPD, pinned Rane7/CLP_dataset 54cba6131985352b643d11394663a214dc008c51
+12-pair go/no-go: clean 12/12, mapping-defensible 3/12 (R1 3, R2 3) -> NO-GO
+mismatched-image alignment control fired in 12/12 annotations
+
+ALL ANNOTATIONS (descriptive): 2207 masks; R1 151, R2 197, both 116 (5.3 percent defensible)
+ground component G >= 0.50 passes under grass-only LAND and fails with mountain and rock added, or the reverse: 459/2207
+no ground at all under grass-only LAND but ground present once mountain or rock count: 1597/2207
+no grass, mountain or rock at all (L = 0 under every member of K): 32/2207
+q width (max minus min picture share of ground across K): median 0.364, quartiles 0.222 to 0.501
+mountain plus rock exceed grass: 2056/2207; any grass: 578/2207
+median shares: grass 0.000, mountain 0.287, rock 0.000, unlabelled 0.065
+not 512 x 512: 2/2207
+
+BY SOURCE PREFIX (defensible / n)
+  smithsonian: 32/880
+  met: 52/562
+  Princeton: 21/340
+  named painting: 7/324
+  harvard: 4/101
+tiles from named paintings: 324 tiles from 33 named works; museum tiles with no object identifier: 1883
+
+CONTRAST, 20 Met European landscapes (run 10zi test 3, ADE20K machine masks): R2 holds in 16/20; median q width 0.006. Different mask sources; a contrast, not a test.
+
+consistency: R1 151, R2 197, both 116 (gonogo --all printed 151, 197, 116)

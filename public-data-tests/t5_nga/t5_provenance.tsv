@@ -1,0 +1,11 @@
+# NGA open data provenance: github.com/NationalGalleryOfArt/opendata commit 940b8eefcb1adc7cc23ee383a5843599017412ff ("2026-12-12 data export", 2026-12-12T11:00:44Z), fetched 2026-12-12 20:3x Eastern from raw.githubusercontent.com/NationalGalleryOfArt/opendata/940b8eefcb1adc7cc23ee383a5843599017412ff/<file>. CC0 1.0. Line counts are newline counts minus one (quoted fields may hold newlines, so they can exceed pandas row counts). No data file committed; the out/ TSVs hold CC0 identifiers and titles of 41 objects.
+file	sha256	bytes	rows_excluding_header
+data/objects.csv	afda9ae1b2546e82ee072bf040beec766aaf703afcbb10ae5a830e0aa8b233a7	82916469	282907
+data/published_images.csv	23755aeea45862e9d5847c7f105f14f9b2b01bd4e0b17d9e9adb94747c3dbf27	92135505	130789
+data/object_associations.csv	60fadad045e61fe61abac4f8c3cb016c38fbcd617e60d7ab8af585533bdcf55f	731350	30388
+data/objects_terms.csv	615e91f022aa3003f71b4637cc87ec2e2cb28a18387e5cc6404380030cb3491e	20403978	571013
+data/objects_constituents.csv	1dfcd8b48a6731bc9f775f68404183c44809f153e05e950f494949f023d39672	39248553	852972
+data/constituents.csv	3a1b7f206ce6cf405d808c4789e484d654a6cfad28a2e59164fdedc03bc32bcc	4495257	28011
+documentation/Data Dictionary.txt	5c5482343ea7237150eabadf6492e03094778cba1a1a6752b54cf65fe5d13212	32038	
+README.md	1f084cb15c83556dd5173e805289782a4d749c3e220e2228a989c7a1c3fa6ca8	3916	
+LICENSE	a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499	7048	

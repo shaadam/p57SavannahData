@@ -1,0 +1,47 @@
+{
+ "fig2_gain": [
+  "56",
+  "56",
+  "True"
+ ],
+ "diag_components": [
+  "4",
+  "4",
+  "True"
+ ],
+ "diag_gain": [
+  "76",
+  "76",
+  "True"
+ ],
+ "diag_8nbr_differs": [
+  "1",
+  "not 4",
+  "True"
+ ],
+ "D_apart": [
+  "1.0",
+  "1.0",
+  "True"
+ ],
+ "D_pair": [
+  "0.3333333333333333",
+  "0.3333333333333333",
+  "True"
+ ],
+ "D_chain": [
+  "0.0",
+  "0.0",
+  "True"
+ ],
+ "D_onepixel_gap": [
+  "1.0",
+  "1.0",
+  "True"
+ ],
+ "solid_disc_gain": [
+  "1",
+  "1",
+  "True"
+ ]
+}

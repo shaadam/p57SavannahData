@@ -1,0 +1,9 @@
+pandas>=2
+numpy
+scipy
+sympy
+pyarrow
+torch
+transformers
+Pillow
+openpyxl

@@ -1,12 +1,12 @@
 # Supplement: From Habitat Preference to Landscape Art (p57)
 
-Version v1.3, 2026-12-12. It matches the preprint text dated 2026-12-11.
+Version v1.4, 2026-12-15. It matches the preprint text of 2026-12-15 (Section 6 and the Declarations name this release).
 
-Supplement to Shavit, A. Y., "From Habitat Preference to Landscape Art: The Identification Limits of a Savannah Feature Rule" (preprint). It holds the code behind the numbers and exhaustive checks the paper prints, with captured output. It holds no figures, figure scripts or third-party data. The study uses no empirical dataset. Licence: MIT (see LICENSE).
+Supplement to Shavit, A. Y., "From Habitat Preference to Landscape Art: The Identification Limits of a Savannah Feature Rule" (preprint). It holds the code behind the numbers and exhaustive checks the paper prints, with captured output. It holds no figures, figure scripts or third-party data. The Section 6 checks read public third-party data, which stay at their sources; their scripts download them, and the provenance files record what was read. Licence: MIT (see LICENSE).
 
 ## What each file checks
 
-All files are in `analysis/`. Each `.py` or `.wl` file has its captured output in the `.out.txt` file of the same name.
+The Appendix A files are in `analysis/`. Each `.py` or `.wl` file there has its captured output in the `.out.txt` file of the same name. The Section 6 files are in `public-data-tests/` and `simulation/` (see below).
 
 | File | What it checks | Manuscript place |
 |---|---|---|
@@ -20,6 +20,7 @@ All files are in `analysis/`. Each `.py` or `.wl` file has its captured output i
 | `p57_trees_and_eligibility_check.py` | With three trees, `D` takes only the values 0, 1/3 and 1, and `D >= 0.50` holds exactly when all three crowns stand apart (all 8 touching patterns). Unresolved units that prove ineligible keep the prevalence inside `y/J` to `(y+u)/J` (every integer case with `J` up to 12). Standard library only. | Section 3; Proposition 4 |
 | `p57_crown_and_setvalued_check.py` | Crown separation: the values the share of separate crowns `D` can take among two to seven trees (every contact pattern), how one added contact or one added separate tree moves it, and the four-tree example of Section 3 (one touching pair and one separate crown give 1/3; a fourth separate tree gives 1/2). Set-valued masks: the largest open patch, `D` and the grass ratio `G` lie between their values on the confirmed and the possible versions, on every confirmed and possible mask of a 3 by 3 and a 2 by 4 grid, every contact set among four trees and every assignment of allowed states to five pixels; the Figure 2 mask with its central pixel uncertain gives 55/121 to 111/121. Standard library only, exact fractions. | Section 3; Section 5; Appendix A.5 and A.6 |
 | `p57_interval_projections_2026-10-26.wl` | A second route in Wolfram Language (quantifier elimination, no shared code with the Python files) for the interval statements of lines C16 and C17. | Appendix A.2 and A.4 |
+| `p57_symbolic_checks_2026-12-08.wl` | Symbolic re-decisions in Wolfram Language (no shared code with the Python files): the A.1 averaging bound for at most four merged patches, its reduction to `3/4 + 1/(4F)`, the exact change `max(0, 1+M-b)`, the whole-pixel bound and the limits of the two pixel families; the A.3 prevalence bounds `y/J` and `(y+u)/J` with ineligible unresolved units and the two-frame outer bounds; also rows for Propositions 1 and 2 and Appendix A.2 and A.4. Each claim line reads `True` and each CONTROL line, a wrong variant, reads `False` (30 and 21 lines). | Appendix A.1 and A.3 |
 
 The Python file `p57_appendix_checks_2026-10-26.py` also prints lines C13 and C15. The paper makes no claim from those two lines.
 
@@ -33,16 +34,39 @@ The Python files need Python 3 with numpy, scipy and sympy. From this folder:
 
 The script runs the nine Python files and compares each output byte for byte with its `.out.txt`. It prints `match` per file and exits 0 only if all nine match. Set `PYTHON=/path/to/python3` to choose the interpreter. Each file includes negative controls (deliberately wrong claims that the check must reject), and their results are part of the printed output.
 
-The Wolfram file needs Mathematica or Wolfram Engine, and `run-all.sh` does not run it:
+The two Wolfram files need Mathematica or Wolfram Engine, and `run-all.sh` does not run them:
 
     wolframscript -file analysis/p57_interval_projections_2026-10-26.wl
+    wolframscript -file analysis/p57_symbolic_checks_2026-12-08.wl
 
-Each of its three lines should read `True` for the claim and `False` for the control.
+In the first, each of its three lines should read `True` for the claim and `False` for the control. In the second, every claim line should read `True` and every CONTROL line `False`; its captured output is the run of 2026-12-08 (local wolframscript), and a rerun in Wolfram 15.0.1 on 2026-12-15 printed the same 52 lines.
 
 The captured output reproduces with Python 3.8.8 from Anaconda (x86_64), numpy 1.20.1, scipy 1.6.2 and sympy 1.8. A cold run of the nine Python files (from a fresh copy of the repository) took 77 seconds on a laptop on 2026-12-12. The eight files of v1.2 took 76 seconds on 2026-12-04. The six files of v1.1 took 62 seconds on 2026-11-29 and 366 seconds on 2026-12-03, while many other jobs were running.
 
-cold-run: 6 min at most (77 s measured from a fresh copy, 2026-12-12; 76 s for the eight v1.2 files, 2026-12-04; 366 s for the six v1.1 files on a heavily loaded laptop, 2026-12-03)
+cold-run: 6 min at most (88 s measured from a fresh copy of v1.4, 2026-12-15; 77 s for v1.3, 2026-12-12; 76 s for the eight v1.2 files, 2026-12-04; 366 s for the six v1.1 files on a heavily loaded laptop, 2026-12-03)
+
+## Section 6: public data and simulation
+
+| Folder or file | What it does | Manuscript place |
+|---|---|---|
+| `public-data-tests/t1_chcaa/` | Machine tree masks of 500 paintings (reference 26): the crowns-apart test, its flips under one-step dilation and erosion, the synthetic controls, the four- and eight-neighbour convention (`t1b_convention.py`) and extra counts (`t1c_extra.py`). `t1_provenance.tsv` records the data revision and the shard hash. | Section 6 |
+| `public-data-tests/t2_lin2022/` | Descriptive read of reference 27. | Section 6 |
+| `public-data-tests/t3_segmentation/` | The public segmenter on 20 public-domain Met landscapes (reference 30): `t3_fetch_met.py` downloads the images, `t3_segment_intervals.py` runs the model and the interval classification. `out/t3_met_object_ids.txt` lists the 20 object IDs; `t3_model_provenance.tsv` hashes the weights. | Section 6 |
+| `public-data-tests/t4_clpd/` | The fixed-in-advance go/no-go test on the CLPD painting tiles (reference 31), with its protocol and the hashes of the 12 sampled tiles. | Section 6 |
+| `public-data-tests/t5_nga/` | The National Gallery of Art accession frame (reference 32), with its protocol, the landscape-definition counts and a check that the `pd.concat` form equals the earlier `DataFrame.append` form. | Section 6 |
+| `public-data-tests/third-party-provenance.tsv` | SHA-256 hashes of the third-party files read, the segmenter's files and the Met images. | Section 6; Declarations |
+| `simulation/p57_one-pixel-scale_1212x.py` | The random-mask simulation of the best one-pixel rise (seeds 57064, 57128, 57256), with the comparison against an earlier simulation round. | Section 6; Figure 4 |
+| `simulation/p57_one-pixel-bruteforce_w55.py` | A brute-force recount of the simulation's one-pixel rise: it relabels the whole mask after each one-pixel change, on every 3 by 3 and 4 by 4 mask and on random masks, under both adjacencies, with three planted controls. It reads the counting function from the simulation script itself. | Section 6 |
+| `simulation/p57_chcaa-flips_1212x.py` | Verdict flips on the tree masks by edit size. | Section 6; Figure 5 |
+
+Per-item outputs (one row per painting, tile or accession record) are left out, because they carry third-party records; the scripts write them again when run. The summaries in each `out/` folder are the captured output.
+
+Run order (network needed, Python packages in `public-data-tests/requirements.txt`): run each `t*_fetch` script, then the test scripts, then the summarise scripts, from the repository root. `simulation/p57_one-pixel-scale_1212x.py` takes the repository root and an output path, and reads the per-painting output of `t1_mask_fragility.py`. The brute-force recount needs no download:
+
+    python3 simulation/p57_one-pixel-bruteforce_w55.py simulation/p57_one-pixel-scale_1212x.py
+
+Its output should equal `simulation/p57_one-pixel-bruteforce_w55.out.txt` and end with `VERDICT: ... True`. A cold run from a fresh copy took 113 seconds on 2026-12-15 (Python 3.8.8, numpy 1.20.1, scipy 1.6.2).
 
 ## Provenance
 
-Version v1.0 held six Python files. Version v1.1 added the captured output of the Wolfram file. Version v1.2 makes four changes. (1) Line C17 tested a fallback case only at the two ends of the ground-share interval, so under some other seeds it read `claim FAILS` although the statement holds; it now tests the case exactly, and its captured output at the deposited seed is unchanged. (2) It adds `p57_A1_exact_change_check.py` and `p57_trees_and_eligibility_check.py` for statements added to the paper after v1.1. (3) It renames two Python files and the Wolfram file to plain names (formerly `p57_16-13_recompute`, `p57_G01X_cycles_check_2026-10-26` and `p57_G01X_cycles_C16C17_2026-10-26`). (4) It removes internal review labels from code comments and two captured output lines; no number changed. Version v1.3 adds `p57_crown_and_setvalued_check.py` for Appendix A.5 and A.6 and the four-tree example of Section 3, statements added to the paper after v1.2; no earlier file or captured output changed. The manuscript and the dated check records are in the author's project repository, which is not part of this supplement.
+Version v1.0 held six Python files. Version v1.1 added the captured output of the Wolfram file. Version v1.2 makes four changes. (1) Line C17 tested a fallback case only at the two ends of the ground-share interval, so under some other seeds it read `claim FAILS` although the statement holds; it now tests the case exactly, and its captured output at the deposited seed is unchanged. (2) It adds `p57_A1_exact_change_check.py` and `p57_trees_and_eligibility_check.py` for statements added to the paper after v1.1. (3) It renames two Python files and the Wolfram file to plain names (formerly `p57_16-13_recompute`, `p57_G01X_cycles_check_2026-10-26` and `p57_G01X_cycles_C16C17_2026-10-26`). (4) It removes internal review labels from code comments and two captured output lines; no number changed. Version v1.3 adds `p57_crown_and_setvalued_check.py` for Appendix A.5 and A.6 and the four-tree example of Section 3, statements added to the paper after v1.2; no earlier file or captured output changed. Version v1.4 adds the Section 6 scripts, summaries and provenance files (`public-data-tests/`, `simulation/`) and the second Wolfram file `p57_symbolic_checks_2026-12-08.wl` with its captured output; internal run labels were removed from file headers and one printed title line of `t4_summarise.py` and its summary, and no number changed. No earlier file or captured output changed. The manuscript and the dated check records are in the author's project repository, which is not part of this supplement.

@@ -1,0 +1,13 @@
+E 3x3, 4-neighbour: 512 masks; brute force vs closed form mismatches 0 (must be 0); C1 planted no-dedup count mismatches 304 (must be > 0 where patches meet twice); C2 planted off-by-one mismatches 512 (must be 512)
+E 3x3, 8-neighbour: 512 masks; brute force vs closed form mismatches 0 (must be 0); C1 planted no-dedup count mismatches 476 (must be > 0 where patches meet twice); C2 planted off-by-one mismatches 512 (must be 512)
+E 4x4, 4-neighbour: 65536 masks; brute force vs closed form mismatches 0 (must be 0); C1 planted no-dedup count mismatches 53894 (must be > 0 where patches meet twice); C2 planted off-by-one mismatches 65536 (must be 65536)
+E 4x4, 8-neighbour: 65536 masks; brute force vs closed form mismatches 0 (must be 0); C1 planted no-dedup count mismatches 64957 (must be > 0 where patches meet twice); C2 planted off-by-one mismatches 65536 (must be 65536)
+R widths 12-32, 4-neighbour: 132 masks; brute force vs closed form mismatches 0 (must be 0); C1 planted no-dedup count mismatches 132 (must be > 0 where patches meet twice); C2 planted off-by-one mismatches 132 (must be 132)
+R widths 12-32, 8-neighbour: 132 masks; brute force vs closed form mismatches 0 (must be 0); C1 planted no-dedup count mismatches 132 (must be > 0 where patches meet twice); C2 planted off-by-one mismatches 132 (must be 132)
+S sim width 64, 4-neighbour: 155 masks; brute force vs closed form mismatches 0 (must be 0); C1 planted no-dedup count mismatches 155 (must be > 0 where patches meet twice); C2 planted off-by-one mismatches 155 (must be 155)
+S sim width 64, 8-neighbour: 155 masks; brute force vs closed form mismatches 0 (must be 0); C1 planted no-dedup count mismatches 155 (must be > 0 where patches meet twice); C2 planted off-by-one mismatches 155 (must be 155)
+S sim width 128, 4-neighbour: 31 masks; brute force vs closed form mismatches 0 (must be 0); C1 planted no-dedup count mismatches 31 (must be > 0 where patches meet twice); C2 planted off-by-one mismatches 31 (must be 31)
+S sim width 128, 8-neighbour: 31 masks; brute force vs closed form mismatches 0 (must be 0); C1 planted no-dedup count mismatches 31 (must be > 0 where patches meet twice); C2 planted off-by-one mismatches 31 (must be 31)
+ALL: 132732 mask recounts; mismatches 0 (must be 0); C1 120267 (must be > 0); C2 132732 (must be 132732)
+C3 wrong adjacency: eight-neighbour brute force differs from four-neighbour closed form on 40449 of 66366 masks (must be > 0)
+VERDICT: closed form equals brute force on every mask, all controls fired: True

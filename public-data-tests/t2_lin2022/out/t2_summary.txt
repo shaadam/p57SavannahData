@@ -1,0 +1,25 @@
+rows: SBE.xlsx 116, data.xlsx 116; ids joined 116; ids in data.xlsx unmatched []
+seasons (letter: count): {np.str_('c'): np.int64(29), np.str_('d'): np.int64(29), np.str_('q'): np.int64(29), np.str_('x'): np.int64(29)}
+KNOWN-ANSWER CONTROL: SBE min -41.28, max 242.91, mean 107.39; article -41.28, 242.91, 107.39 -> range match True, mean match True
+  season c: SBE mean 125.47
+  season x: SBE mean 125.57
+  season q: SBE mean 124.71
+  season d: SBE mean 53.82
+AP+BP+SP+GP per photo: min 6.08, median 99.71, max 100.00 (percent); within 0.5 of 100 in 71 of 116; below 95 in 11 ['4q', '8d', '27c', '10c', '13c', '14c', '23c', '25c', '25x', '25d', '25q']
+GP (grass share): zero in 67 of 116; median 0.00; max 56.57; GP>=50 in 1
+tree share AP+BP: median 97.17, min 0.00
+GP: Spearman rho with SBE over all 116 photos +0.180 (season differences included); season-stratified mean rho +0.236 over 4 seasons, permutation p 0.015 (5,000 within-season shuffles); NEGATIVE CONTROL: mean stratified rho of shuffled SBE -0.0008 (fires if |mean| < 0.02: True)
+    season c: rho +0.211 (n=29)
+    season x: rho +0.542 (n=29)
+    season q: rho +0.146 (n=29)
+    season d: rho +0.044 (n=29)
+AP+BP: Spearman rho with SBE over all 116 photos -0.065 (season differences included); season-stratified mean rho -0.046 over 4 seasons, permutation p 0.625 (5,000 within-season shuffles); NEGATIVE CONTROL: mean stratified rho of shuffled SBE -0.0018 (fires if |mean| < 0.02: True)
+    season c: rho +0.169 (n=29)
+    season x: rho -0.412 (n=29)
+    season q: rho -0.124 (n=29)
+    season d: rho +0.185 (n=29)
+COHESION: Spearman rho with SBE over all 116 photos -0.271 (season differences included); season-stratified mean rho -0.217 over 4 seasons, permutation p 0.024 (5,000 within-season shuffles); NEGATIVE CONTROL: mean stratified rho of shuffled SBE +0.0010 (fires if |mean| < 0.02: True)
+    season c: rho -0.370 (n=29)
+    season x: rho -0.114 (n=29)
+    season q: rho +0.126 (n=29)
+    season d: rho -0.510 (n=29)

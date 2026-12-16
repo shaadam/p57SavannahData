@@ -1,0 +1,11 @@
+frame J=20 Met public-domain European landscapes; definite positive y=0, definite negative n=17, unresolved u=3
+Proposition 4 interval for the legacy-rule positive share in this frame: [0/20, 3/20] = [0.00, 0.15] (valid only if the segmenter's labels were correct; they are not validated)
+reasons for definite negatives: [('G<0.50 at every variant', 16), ('C outside 0.05-0.40', 8), ('no tree pixels', 2)]
+G interval (H/L over two LAND and two H definitions): upper end below 0.50 in 16 of 20; G upper end exactly 0 in 11; widest interval 0.977
+q = L/F interval width: median 0.006, max 0.300 (mountain/hill/rock in or out of LAND)
+legacy O >= 0.50 under Tmax_loose: {'holds': 13, 'unresolved': 7}; lower end of O: median 0.566, min 0.105
+legacy O >= 0.50 under Tmax_col: {'holds': 19, 'unresolved': 1}; lower end of O: median 0.915, min 0.439
+tree regions of at least 0.1% of the picture (N proxy, undercounts touching crowns): median 2, >=3 in 7 of 20
+POSITIVE CONTROL (0.75 resize): group agreement median 0.95; >= 0.80 in 17 of 20; below: [('436229', 'Gaspard Dughet', 0.76), ('436451', 'Paul Gauguin', 0.49), ('437657', 'Georges Seurat', 0.53)]
+NEGATIVE CONTROL (pixel shuffle): group agreement median 0.28; < 0.50 in 20 of 20 (fires when all < 0.50: True)
+upside-down copy: share of ground pixels in the lower half, original median 1.00 vs flipped median 0.06; flipped below original in 17 of 20

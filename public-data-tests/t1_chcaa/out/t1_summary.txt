@@ -1,0 +1,29 @@
+paintings analysed: 500
+mask shape equals stated original size: 500 of 500
+paintings with 0 / 1 / 2 / >=3 detected trees: 202 / 19 / 19 / 260
+C (tree union / picture), N>=1 (n=298): median 0.1227, IQR 0.04863 to 0.2228, max 0.5548
+  C within the legacy band 0.05-0.40: 208 of 298
+D (share of trees apart), N>=2 (n=279): median 0.5, IQR 0.328 to 0.7143, max 1; D>=0.50 in 153; D==0 in 10; D==1 in 60
+separate tree regions (4-components) vs detected trees, N>=2: regions < trees in 143 of 279; regions > trees in 88
+LP (largest tree patch / picture), N>=1: median 0.0662, IQR 0.02289 to 0.1199, max 0.4963
+one-pixel bridge: paintings with at least one background pixel touching two separate tree regions: 121 of 298
+largest exact one-pixel rise in LP (fraction of picture), N>=1: median 1.021e-06, IQR 6.253e-07 to 2.302e-06, max 0.1339
+  share of paintings where one pixel can raise LP by >=0.01 / >=0.05 / >=0.10 of the picture: 21 / 5 / 1 of 298
+  same rise relative to the current LP: median 2.639e-05, IQR 8.255e-06 to 0.0001734, max 0.999; >=10% of LP in 29, >=50% in 11, >=100% in 0
+  theoretical ceiling 3/4+1/(4F): max over sample 0.750001; largest observed rise 0.1339 (must be <= ceiling: True)
+  one pixel as a fraction of the picture: median 8.21e-07; observed rise / one-pixel fraction (Lipschitz-type ratio) median 1, max 1.333e+05
+
+edits (each tree mask eroded or dilated by k pixels, four-neighbour cross), paintings with N>=1:
+  erode1: pixels changed median 0.0034 of picture; |dLP|/LP median 0.026, >=10% in 56, >=25% in 31, >=50% in 9 of 298; |dLP|/(share of pixels changed) median 0.466, max 21; region count changed in 192; D>=0.50 verdict flipped in 53 of 279 (D defined/undefined switch 0); C-band verdict flipped in 4; tree-half verdict flipped in 43 of 298
+  erode2: pixels changed median 0.0067 of picture; |dLP|/LP median 0.055, >=10% in 97, >=25% in 43, >=50% in 13 of 298; |dLP|/(share of pixels changed) median 0.484, max 10.5; region count changed in 213; D>=0.50 verdict flipped in 74 of 279 (D defined/undefined switch 0); C-band verdict flipped in 10; tree-half verdict flipped in 63 of 298
+  erode3: pixels changed median 0.0100 of picture; |dLP|/LP median 0.089, >=10% in 137, >=25% in 59, >=50% in 17 of 298; |dLP|/(share of pixels changed) median 0.488, max 7.02; region count changed in 219; D>=0.50 verdict flipped in 81 of 279 (D defined/undefined switch 0); C-band verdict flipped in 15; tree-half verdict flipped in 71 of 298
+  dilate1: pixels changed median 0.0032 of picture; |dLP|/LP median 0.030, >=10% in 72, >=25% in 48, >=50% in 32 of 298; |dLP|/(share of pixels changed) median 0.559, max 21.7; region count changed in 168; D>=0.50 verdict flipped in 37 of 279 (D defined/undefined switch 0); C-band verdict flipped in 4; tree-half verdict flipped in 28 of 298
+  dilate2: pixels changed median 0.0064 of picture; |dLP|/LP median 0.076, >=10% in 126, >=25% in 80, >=50% in 50 of 298; |dLP|/(share of pixels changed) median 0.64, max 14.2; region count changed in 208; D>=0.50 verdict flipped in 54 of 279 (D defined/undefined switch 0); C-band verdict flipped in 7; tree-half verdict flipped in 39 of 298
+  dilate3: pixels changed median 0.0095 of picture; |dLP|/LP median 0.133, >=10% in 176, >=25% in 112, >=50% in 70 of 298; |dLP|/(share of pixels changed) median 0.727, max 10.8; region count changed in 222; D>=0.50 verdict flipped in 68 of 279 (D defined/undefined switch 0); C-band verdict flipped in 11; tree-half verdict flipped in 48 of 298
+  any 1-3 pixel edit flips the tree-half verdict: 119 of 298 (tree half positive at baseline in 89)
+  any 1-3 pixel edit flips the D>=0.50 verdict: 149 of 279; a 1-pixel edit alone: 90 of 279
+detector threshold edit (drop trees scored below 0.5): N changed in 261 of 298; tree-half verdict flipped in 65
+
+controls on real paintings with N>=2:
+  pixel shuffle (same C kept: True): region count median real 8 vs shuffled 95333; LP median real 0.0691 vs shuffled 0.0000; shuffled LP below real in 279 of 279
+  random toroidal shift of each tree: D median real 0.500 vs shifted 0.571; D>=0.50 real 153 vs shifted 169 of 279

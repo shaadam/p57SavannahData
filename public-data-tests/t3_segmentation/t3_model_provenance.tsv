@@ -1,0 +1,2 @@
+model	file	bytes	sha256	source
+nvidia/segformer-b4-finetuned-ade-512-512	pytorch_model.bin	256802365	bd27271115df105a3d8b4941001cb81de73188716988ed62815764906c9ebdcf	https://huggingface.co/nvidia/segformer-b4-finetuned-ade-512-512 (fetched 2026-12-10 20:55 ET; config.json and preprocessor_config.json from the same repo)

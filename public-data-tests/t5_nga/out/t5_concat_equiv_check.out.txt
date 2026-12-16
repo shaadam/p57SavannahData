@@ -1,0 +1,7 @@
+pandas 1.2.4
+concat == emulated old append (values, index, columns): True
+concat == real DataFrame.append: True
+TSV text identical: True
+negative control (swapped order) equals old: False
+negative control (row dropped) equals old: False
+ALL CHECKS PASSED; controls fired

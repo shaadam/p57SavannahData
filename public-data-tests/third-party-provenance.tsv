@@ -1,0 +1,27 @@
+source	file	bytes	sha256	fetched_from
+CHCAA chcaa/CHR_detection_trees revision 33dadf17fe327861b2e30b98a45222d14b930c84	train-00004-of-00006.parquet	198508110	25532e7f117ce19373da37dbb3eb00c750e1cc0efa7a71ba990746ca00c50eef	https://huggingface.co/datasets/chcaa/CHR_detection_trees/resolve/main/data/train-00004-of-00006.parquet
+Lin et al. 2022 OSF 2jth3 (view-only link in the article)	SBE.xlsx	12795	28bbf488c4f01c7e06c66ee7028a70f3e94a5058169c604fbbffbbfeb84987d8	https://osf.io/2jth3/?view_only=0a43d3eefa2741adb5066fa5a5bbc7b1
+Lin et al. 2022 OSF 2jth3 (view-only link in the article)	data.xlsx	35095	d10397611dd5535b14845472a8d41985510dad3e4715ff2f4034ed3d9202b1d0	https://osf.io/2jth3/?view_only=0a43d3eefa2741adb5066fa5a5bbc7b1
+nvidia/segformer-b4-finetuned-ade-512-512	config.json	6886	7da9a826a0ab2620179742b4732da71eb43a483fc9699e8ad2bb2fb15fa77882	https://huggingface.co/nvidia/segformer-b4-finetuned-ade-512-512
+nvidia/segformer-b4-finetuned-ade-512-512	preprocessor_config.json	271	8039d1d210abaa7117ad78e58cdfd6141a2ec72c03dae891b3cd76737e422c6c	https://huggingface.co/nvidia/segformer-b4-finetuned-ade-512-512
+nvidia/segformer-b4-finetuned-ade-512-512	pytorch_model.bin	256802365	bd27271115df105a3d8b4941001cb81de73188716988ed62815764906c9ebdcf	https://huggingface.co/nvidia/segformer-b4-finetuned-ade-512-512
+Met Open Access object 435684	met_435684.jpg	114181	11fcca3fdd216997a7ddd85f3eb72f0a170027c1145772c912f9262f9963de87	https://images.metmuseum.org/CRDImages/ep/web-large/DP-23285-001.jpg
+Met Open Access object 435756	met_435756.jpg	69530	53081309753fc2b62aa7f828517c5476edfe200f4b4d4e56707e0e16087ffefb	https://images.metmuseum.org/CRDImages/ep/web-large/DP123839.jpg
+Met Open Access object 436229	met_436229.jpg	53392	8246df86d945745f7cd609fa98b8cf9a0488ac018b0111a0a34f0f4b0c81cd59	https://images.metmuseum.org/CRDImages/ep/web-large/DP225500.jpg
+Met Open Access object 436441	met_436441.jpg	63154	9186ac43859e7a280ebb91cb0ece835de8c72f78948a36a307cbfedf858f1bff	https://images.metmuseum.org/CRDImages/ep/web-large/DP123922.jpg
+Met Open Access object 436451	met_436451.jpg	178064	4e124b2f9f86d2fcf56edc076c8f66a54b864310aebf4945996caa1c63e50542	https://images.metmuseum.org/CRDImages/ep/web-large/DP-14936-043.jpg
+Met Open Access object 436593	met_436593.jpg	69806	4d92e1eae10aa544e2126a7c4cfd35abd552e2e31d4422260ac79a5dc14e20c8	https://images.metmuseum.org/CRDImages/ep/web-large/DP-18296-023.jpg
+Met Open Access object 436594	met_436594.jpg	74774	bb93a1233f3d02c55ab7bc8c5e2d9033baed6b5f525a4af378dd330d3f6b37af	https://images.metmuseum.org/CRDImages/ep/web-large/DT4562.jpg
+Met Open Access object 436595	met_436595.jpg	73870	c504f684d9a9cb1f6c6c8efe1778aff368053c7c6f732fbc27cb6054ef26bbf1	https://images.metmuseum.org/CRDImages/ep/web-large/DT9351.jpg
+Met Open Access object 436826	met_436826.jpg	91258	b8d68a54e174798408f44b89a14f3565cb9df5ed173d8fad97690c14f2567a87	https://images.metmuseum.org/CRDImages/ep/web-large/DP143197.jpg
+Met Open Access object 436831	met_436831.jpg	71608	67f5c99f15c3d8ac100542cbd4074dd528598e55f0b40d10aa06ced7faa2b851	https://images.metmuseum.org/CRDImages/ep/web-large/DP146508.jpg
+Met Open Access object 436832	met_436832.jpg	78749	fd9abcb95729c0c910d6ea8a2e4d6278906869b74bf84a1509225b41b2bb133f	https://images.metmuseum.org/CRDImages/ep/web-large/DP146493.jpg
+Met Open Access object 437102	met_437102.jpg	51907	66e562c6fe1f77ae7c803f981d7e66e6576bafa83a395f70302482c906876666	https://images.metmuseum.org/CRDImages/ep/web-large/DP146459.jpg
+Met Open Access object 437191	met_437191.jpg	65943	b4c9f36f65735bfd42bc342f4d140064a570864f9948ab4fb7e25ca091dcaa57	https://images.metmuseum.org/CRDImages/ep/web-large/DP146446.jpg
+Met Open Access object 437323	met_437323.jpg	56003	9a3fa2870cc25a2df4f8292142143c0f7ea0718fb44711c208c40341e5a475eb	https://images.metmuseum.org/CRDImages/ep/web-large/DP145952.jpg
+Met Open Access object 437519	met_437519.jpg	160115	b9e9f15b0c0cef8b4c8373151d09a9fc240dd355f83e6a3946d634981ae60752	https://images.metmuseum.org/CRDImages/ep/web-large/DP274261.jpg
+Met Open Access object 437657	met_437657.jpg	93988	38fb22cc2cca84633699882e16734332c87611ef54ba5e503612f63f5f5cb1bc	https://images.metmuseum.org/CRDImages/ep/web-large/DP-19196-001.jpg
+Met Open Access object 437760	met_437760.jpg	61355	6731b5b2d47c1fef9c61bb7d2d0940151edfda78239f22aa06448b2d0fc9090f	https://images.metmuseum.org/CRDImages/ep/web-large/DP143202.jpg
+Met Open Access object 438640	met_438640.jpg	195320	554cf7f0a1288a167bd5dd332c8a654ec805dcca5034393d6719059c93ffbc62	https://images.metmuseum.org/CRDImages/ep/web-large/DP169450.jpg
+Met Open Access object 438849	met_438849.jpg	53570	95555e9d484703a87eb265355ad2657fe664a710180db42843ea3ed6f330f8aa	https://images.metmuseum.org/CRDImages/ep/web-large/DP136056.jpg
+Met Open Access object 439844	met_439844.jpg	107520	e2e57a47736226b7478867b4b680c0cd0f3f58166295d19624e93b42dcec1257	https://images.metmuseum.org/CRDImages/ep/web-large/DP224123.jpg
