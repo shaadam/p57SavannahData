@@ -1,5 +1,5 @@
-"""P57 Savannah supplement: checks for Appendix A.5 (crown-separation counts)
-and A.6 (set-valued masks), and the four-tree example of Section 3. Standard library only, exact fractions. Every check has a planted
+"""P57 Savannah supplement: checks for the crown-separation counts
+and the set-valued masks, and the paper's four-tree example. Standard library only, exact fractions. Every check has a planted
 wrong variant that must fail (printed as CONTROL FIRED). Exit 1 if any check fails or any control
 does not fire.
 """
@@ -126,7 +126,7 @@ for r in range(h):
     if r != 5:
         for c in range(w):
             g |= 1 << (r * w + c)
-ok("A6 Figure 2 mask, central pixel doubtful: 55/121 to 111/121",
+ok("A6 11 by 11 bridge mask, central pixel doubtful: 55/121 to 111/121",
    largest(g, h, w) == 55 and largest(g | 1 << 60, h, w) == 111)
 
 # ---------- A.6 (2): D antitone in contacts with fixed trees (all 4-tree envelopes)

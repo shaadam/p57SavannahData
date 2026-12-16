@@ -1,4 +1,4 @@
-(* P57 Savannah supplement, 2026-12-08: symbolic re-decisions of Propositions 1 to 4 and Appendix A.1 to A.4 (quantifier elimination; shares no code with the Python checks).
+(* P57 Savannah supplement, 2026-12-08: symbolic re-decisions of Propositions 1 to 4 and the appendix bounds (quantifier elimination; shares no code with the Python checks).
    Each claim line must print True; each CONTROL line is a wrong variant and must print False. *)
 r[e_] := TimeConstrained[Resolve[e, Reals], 240, "TIMEOUT"];
 pr[name_, v_] := Print[name, ": ", v];

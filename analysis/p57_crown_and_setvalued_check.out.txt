@@ -15,7 +15,7 @@ PASS A5 smallest N>=3 with a contact and D>=1/2 is N=4
 PASS A6 patch envelope extrema at M-/M+, all 19683 envelopes on 3x3
 PASS A6 patch envelope extrema at M-/M+, all 6561 envelopes on 2x4
 CONTROL FIRED A6 wrong claim: minimum at M+ (2x2)
-PASS A6 Figure 2 mask, central pixel doubtful: 55/121 to 111/121
+PASS A6 11 by 11 bridge mask, central pixel doubtful: 55/121 to 111/121
 PASS A6 contact envelope: D(E+) <= D <= D(E-), all 729 4-tree envelopes
 CONTROL FIRED A6 wrong direction: maximum at E+
 PASS A6 G greedy extrema (max H>X>B, min B>X>H), all 15783 5-pixel option patterns

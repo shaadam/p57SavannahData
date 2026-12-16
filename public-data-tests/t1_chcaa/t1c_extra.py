@@ -1,5 +1,5 @@
 """P57 test 1c: extra reads of t1_per_painting.jsonl: roll-control sign test, D near the 0.50 cutoff,
-one-pixel D flips by tree count, and the three-tree D values (Section 3 says 0, 1/3 or 1, never 2/3).
+one-pixel D flips by tree count, and the three-tree D values (the paper says 0, 1/3 or 1, never 2/3).
 Usage: python3 t1c_extra.py <outdir>"""
 import json, sys
 from math import comb

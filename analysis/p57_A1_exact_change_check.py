@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Appendix A.1: the exact one-pixel change and the whole-pixel bound.
+"""The exact one-pixel change and the whole-pixel bound.
 
 Claim 1. If the largest patch holds b pixels and the patches a new ground pixel joins hold M pixels in total,
          the largest patch grows by exactly max(0, 1 + M - b) pixels.

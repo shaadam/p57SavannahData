@@ -4,7 +4,7 @@ How do the paper's mask statistics behave on real tree masks?  Data: CHCAA chcaa
 (Hugging Face, CC-BY-4.0 masks), one shard (data/train-00004-of-00006.parquet, 788 paintings), a seeded
 random sample of 500 of those rows.  The masks are SAM3 machine detections of whole trees, not coder crown
 masks, and there is no ground or sky class, so only the tree half of the legacy rule and the largest-patch
-statistic (Appendix A.1 applies to any binary mask under four-neighbour adjacency) can be read here.
+statistic (the one-pixel bound applies to any binary mask under four-neighbour adjacency) can be read here.
 
 Per painting:
   F                picture area in pixels (whole image; no frame-cropping rule is applied: stated limit)
@@ -14,12 +14,12 @@ Per painting:
   D                share of instances whose mask neither overlaps nor four-touches any other instance (N>=2)
   LP               largest four-connected component of the union / F (same statistic as O_visible, on trees)
   gain1            largest exact rise in LP from turning ONE background pixel to tree:
-                   max over pixels of max(0, 1+M-b)/F (Appendix A.1 exact formula), bound 3/4+1/(4F)
+                   max over pixels of max(0, 1+M-b)/F (the exact one-pixel formula), bound 3/4+1/(4F)
   edits            each instance eroded or dilated by k=1,2,3 pixels (cross structuring element); verdicts recomputed
   tree half        N>=3, 0.05<=C<=0.40, D>=0.50 (legacy thresholds; investigator-chosen, not validated)
 
 Controls (each must fire, see main()):
-  synthetic masks with known answers (Figure 2 bridge 56/121, A.1 diagonal family (3k^2+1)/(2k+1)^2,
+  synthetic masks with known answers (the 11 by 11 bridge 56/121, A.1 diagonal family (3k^2+1)/(2k+1)^2,
   three-disc D values 1, 1/3, 0); a pixel-shuffled union (same C, no spatial structure) and a
   roll-shuffled arrangement (each instance moved by a random toroidal shift) that must change the statistics.
 
@@ -164,7 +164,7 @@ def analyse(row):
 
 def synthetic_controls():
     res = {}
-    # Figure 2 bridge, w=11: central-row barrier; one pixel raises LP by 56/121
+    # the 11 by 11 bridge, w=11: central-row barrier; one pixel raises LP by 56/121
     w = 11; g = np.ones((w, w), bool); g[5, :] = False
     gain, _ = max_one_pixel_gain(g)
     res["fig2_gain"] = (gain, 56, gain == 56)

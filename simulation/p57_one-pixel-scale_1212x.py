@@ -2,7 +2,7 @@
 in constructed worst cases, in random masks, and on real tree masks?
 
 Quantity: for a binary mask of F pixels, gain1 = the largest rise in the largest four-connected patch
-from turning ONE background pixel on, divided by F (the Appendix A.1 exact local formula max(0, 1+M-b)).
+from turning ONE background pixel on, divided by F (the exact local formula max(0, 1+M-b)).
 
 Parts (each with a control that must fire):
   A  constructed families, exact: row barrier (k*w+1)/w^2 and diagonal family (3k^2+1)/(2k+1)^2, w=2k+1,

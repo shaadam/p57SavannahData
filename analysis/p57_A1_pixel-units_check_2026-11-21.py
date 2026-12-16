@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""P57 Appendix A.1: the one-pixel bound 3/4 + 1/(4F) holds when F counts pixels.
+"""P57: the one-pixel bound 3/4 + 1/(4F) holds when F counts pixels.
 
 Exhaustive over every ground mask on every grid with at most 16 pixels (all shapes r x c, r*c <= 16),
 four-neighbour adjacency, every single-pixel flip. The largest-patch fraction is unit-free

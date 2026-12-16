@@ -1,4 +1,4 @@
-"""P57 Savannah: verdict flips on CHCAA tree masks by edit size, for Figure 5.
+"""P57 Savannah: verdict flips on CHCAA tree masks by edit size, for the flips-by-edit-size figure.
 
 Reads public-data-tests/t1_chcaa/out/t1_per_painting.jsonl (500 paintings of CHCAA shard 4, seed 57; rerun
 identical in run 2026-12-12x) and counts, for k = 1, 2, 3 pixels, the paintings in which eroding OR dilating

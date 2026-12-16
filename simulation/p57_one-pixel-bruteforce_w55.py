@@ -1,12 +1,12 @@
 """P57 Savannah: brute-force recount of the one-pixel rise.
 
-Tests the closed-form count gain1_count() of p57_one-pixel-scale_1212x.py (Appendix A.1 exact local
+Tests the closed-form count gain1_count() of p57_one-pixel-scale_1212x.py (the exact local
 formula max(0, 1+M-b)) by a route that does not use the formula: turn each background pixel on, one at a
 time, relabel the WHOLE mask, and take the rise in the largest patch.  The brute force never looks at
 neighbour labels or patch sums.
 
 gain1_count is read from the stored script itself (ast), so the code under test is the code that produced
-the Section 6 numbers, not a copy.
+the simulation numbers in the paper, not a copy.
 
 Masks recounted (all regenerated from stored seeds; no mask file is held in the repository, and the CHCAA
 tree masks of Part D are not held, so they are not recounted here):
