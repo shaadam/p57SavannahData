@@ -1,0 +1,9 @@
+paintings with at least one tree 298
+before: at least three trees 260, cover band 208, crowns apart 153 of 279, tree half 89
+tree count changed in 261 of 298
+at-least-three-trees test flipped in 50, cover band in 33, tree half in 65, of 298
+paintings that kept at least two trees 243; crowns apart flipped in 66 of them
+CONTROL tree half recomputed equals the stored one, before and after: True
+CONTROL dropping trees never raises the count: True
+CONTROL a one-pixel edge move changes the count in no painting: True
+VERDICT: all controls held: True

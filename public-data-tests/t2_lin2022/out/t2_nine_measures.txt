@@ -1,0 +1,16 @@
+sites 29, photographs 116, whole-site shuffles 200,000
+measure    mean rho  alone   corrected for nine
+  LSI       +0.283   0.003   0.046
+  GP        +0.236   0.030   0.168
+  COHESION  -0.217   0.026   0.250
+  AP        -0.204   0.072   0.325
+  PD        +0.190   0.058   0.412
+  SHDI      +0.125   0.210   0.853
+  SP        +0.090   0.421   0.974
+  BP        +0.084   0.453   0.982
+  NC        +0.079   0.412   0.987
+  TREE      -0.046   0.679   (a sum of two of the nine, not in the family)
+CONTROL grass, tree share and cohesion equal the captured 0.236, -0.046, -0.217: True
+CONTROL noise in place of one measure, corrected p 0.657, above 0.05: True
+CONTROL score built from the grass share, corrected p 0.0000, below 0.01: True
+VERDICT: all controls held: True

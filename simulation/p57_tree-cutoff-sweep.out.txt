@@ -1,0 +1,28 @@
+paintings read 500; with at least two trees 279
+CONTROL cutoff 0.50 gives 90 flips, 53 inward and 37 outward, as in the flip counts by edit size: True
+CONTROL an edit that changes nothing flips nothing at any cutoff: True
+CONTROL a cutoff above one flips nothing: True
+a one-pixel move changed D in 167 of 279; by at least 0.10 in 162, by at least 0.25 in 103, by at least 0.50 in 21
+cutoff  passed before  flipped  inward  outward
+  0.10            265       26      10       16
+  0.15            255       41      16       25
+  0.20            247       48      20       28
+  0.25            232       64      31       33
+  0.30            212       74      41       33
+  0.35            191       86      44       42
+  0.40            183       87      46       41
+  0.45            159       92      53       39
+  0.50            153       90      53       37
+  0.55            124       89      62       27
+  0.60            113       83      56       27
+  0.65             96       74      49       25
+  0.70             82       67      45       22
+  0.75             67       55      41       14
+  0.80             63       47      33       14
+  0.85             60       38      27       11
+  0.90             60       36      25       11
+cutoffs 0.20 to 0.80 in steps of 0.05: fewest flips 47, most 92, of 279
+smallest 93 pictures (203,500 to 962,400 pixels): 35 flipped at 0.50
+middle 93 pictures (966,000 to 1,584,000 pixels): 27 flipped at 0.50
+largest 93 pictures (1,587,000 to 2,127,000 pixels): 28 flipped at 0.50
+VERDICT: all controls held: True
