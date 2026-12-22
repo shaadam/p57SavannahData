@@ -1,8 +1,8 @@
-"""P57 test 5 fetch (run 2026-12-13b s57): download the six pinned NGA open-data tables and check their hashes.
+"""P57 test 5 fetch: download the six pinned NGA open-data tables and check their hashes.
 
 Usage: python3 -I t5_fetch.py <scratch dir>
 Then:  python3 -I t5_nga_frame.py <scratch dir> out ; python3 -I t5b_landscape_definitions.py <scratch dir> out
-Hashes are those of t5_provenance.tsv (run 2026-12-12x c57); a mismatch stops the script. CC0 1.0; nothing
+Hashes are those of t5_provenance.tsv; a mismatch stops the script. CC0 1.0; nothing
 fetched is committed.
 """
 import hashlib

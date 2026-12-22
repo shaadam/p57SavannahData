@@ -1,4 +1,4 @@
-"""P57 Savannah public-data test 1 (run 2026-12-10zi job t57).
+"""P57 Savannah public-data test 1.
 
 How do the paper's mask statistics behave on real tree masks?  Data: CHCAA chcaa/CHR_detection_trees
 (Hugging Face, CC-BY-4.0 masks), one shard (data/train-00004-of-00006.parquet, 788 paintings), a seeded

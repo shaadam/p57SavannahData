@@ -1,7 +1,7 @@
 """P57 Savannah: verdict flips on CHCAA tree masks by edit size, for the flips-by-edit-size figure.
 
 Reads public-data-tests/t1_chcaa/out/t1_per_painting.jsonl (500 paintings of CHCAA shard 4, seed 57; rerun
-identical in run 2026-12-12x) and counts, for k = 1, 2, 3 pixels, the paintings in which eroding OR dilating
+identical) and counts, for k = 1, 2, 3 pixels, the paintings in which eroding OR dilating
 every tree mask by k pixels flips each verdict of the tree half of the legacy rule:
   crowns apart  D >= 0.50          (paintings with N >= 2)
   crown cover   0.05 <= C <= 0.40  (paintings with N >= 1)

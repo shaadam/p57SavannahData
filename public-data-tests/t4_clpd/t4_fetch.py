@@ -1,4 +1,4 @@
-"""P57 test 4 fetch (run 2026-12-13b s57): download the pinned CLPD files that t4_clpd_gonogo.py reads.
+"""P57 test 4 fetch: download the pinned CLPD files that t4_clpd_gonogo.py reads.
 
 Usage: python3 -I t4_fetch.py <scratch dir>
 Writes <scratch>/files.json (file list at the pinned commit), <scratch>/sample12.tsv, <scratch>/img/ and

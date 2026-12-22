@@ -23,3 +23,9 @@ COHESION: Spearman rho with SBE over all 116 photos -0.271 (season differences i
     season x: rho -0.114 (n=29)
     season q: rho +0.126 (n=29)
     season d: rho -0.510 (n=29)
+
+whole-site shuffle (the four scores of a site move together; 5,000 shuffles of 29 sites):
+  GP: season-stratified mean rho +0.236, permutation p 0.034
+  AP+BP: season-stratified mean rho -0.046, permutation p 0.676
+  COHESION: season-stratified mean rho -0.217, permutation p 0.026
+  POSITIVE CONTROL, score built from GP plus noise: mean rho +0.621, permutation p 0.000 (must be < 0.01: True)

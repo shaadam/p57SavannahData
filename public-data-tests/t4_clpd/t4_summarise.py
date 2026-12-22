@@ -1,5 +1,5 @@
-"""P57 test 4 summary (run 2026-12-12x c57). Reads out/t4_sample12.json, the all-annotation JSON (scratch) and
-run 10zi test 3's committed per-painting file; writes out/t4_summary.txt.
+"""P57 test 4 summary. Reads out/t4_sample12.json, the all-annotation JSON (scratch) and
+the per-painting file that test 3 writes; writes out/t4_summary.txt.
 Usage: python3 -I t4_summarise.py <t4 out dir> <t4_all_annotations.json> <t3_per_painting.json>
 The all-annotation part is descriptive (PROTOCOL.md); the 12-pair result is the pre-stated test.
 """

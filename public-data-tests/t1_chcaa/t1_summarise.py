@@ -69,5 +69,18 @@ p(f"  pixel shuffle (same C kept: {csame}): region count median real {np.median(
 dr = [(r["base"]["D"], r["ctrl_roll"]["D"]) for r in cs if r["base"]["D"] is not None and r["ctrl_roll"]["D"] is not None]
 a = np.array(dr)
 p(f"  random toroidal shift of each tree: D median real {np.median(a[:,0]):.3f} vs shifted {np.median(a[:,1]):.3f}; D>=0.50 real {(a[:,0]>=0.5).sum()} vs shifted {(a[:,1]>=0.5).sum()} of {len(a)}")
+p("")
+p("extra counts for statements in the paper:")
+col = {}
+for r in T1:
+    col[r["collection"]] = col.get(r["collection"], 0) + 1
+top = sorted(col.items(), key=lambda kv: -kv[1])[:3]
+p(f"  collections of the {len(T1)} paintings with N>=1, three largest: " + "; ".join(f"{k} {v}" for k, v in top))
+dv = lambda r, k: (r["base"]["D"] >= 0.5) != (r[k]["D"] >= 0.5)
+e1 = {i for i, r in enumerate(T2) if dv(r, "erode1")}; d1 = {i for i, r in enumerate(T2) if dv(r, "dilate1")}
+p(f"  one-pixel flips of D>=0.50: inward only {len(e1 - d1)}, outward only {len(d1 - e1)}, both {len(e1 & d1)}, either {len(e1 | d1)}")
+big = F > 1e6
+p(f"  one-pixel rise of at least 0.01 of the picture: {((g >= 0.01) & ~big).sum()} of {(~big).sum()} pictures of at most 1,000,000 pixels, "
+  f"{((g >= 0.01) & big).sum()} of {big.sum()} larger pictures")
 open(f"{out}/t1_summary.txt", "w").write("\n".join(L) + "\n")
 print("\n".join(L))

@@ -1,4 +1,4 @@
-"""P57 Savannah public-data test 2 (run 2026-12-10zi job t57): descriptive read of the Lin et al. (2022) OSF deposit.
+"""P57 Savannah public-data test 2: descriptive read of the Lin et al. (2022) OSF deposit.
 
 Source: Lin et al. (2022), "Research on cognitive evaluation of forest color based on visual behavior experiments
 and landscape preference", PLoS ONE, doi 10.1371/journal.pone.0276677 (CC BY article).  Deposit: OSF node 2jth3,
@@ -22,6 +22,10 @@ Checks:
     p (5,000 shuffles of SBE within season).  The first version shuffled within season but tested the pooled rho;
     for COHESION its control did not centre on zero (season confound), so the stratified statistic replaced it.
   negative control: the stratified statistic on SBE shuffled within season must centre on zero (|mean rho| < 0.02).
+  whole-site shuffle: the same 29 sites are photographed in every season, so the shuffle within seasons treats the
+    four photographs of a site as unrelated.  The second p moves the four scores of a site together (5,000 shuffles
+    of the 29 sites, own random stream).  Positive control: a score built from the grass share must give p < 0.01.
+These correlations were not planned as a test of a preference; the paper reports them and draws no preference claim.
 Usage: python -I t2_lin2022_descriptive.py <folder with SBE.xlsx and data.xlsx> <outdir>
 """
 import sys
@@ -96,5 +100,28 @@ for name, x in (("GP", GP), ("AP+BP", AP + BP), ("COHESION", COH)):
         m = season == s
         if np.ptp(x[m]) > 0:
             p(f"    season {s}: rho {spearmanr(x[m], y[m]).statistic:+.3f} (n={m.sum()})")
+p("")
+p("whole-site shuffle (the four scores of a site move together; 5,000 shuffles of 29 sites):")
+rng2 = np.random.default_rng(5757)
+sites = sorted({int(str(i)[:-1]) for i in ids})
+at = {str(i): k for k, i in enumerate(ids)}
+idx = np.array([[at[f"{s}{q}"] for q in "cxqd"] for s in sites])
+
+
+def site_perm(x, yv, n=5000):
+    r0 = strat_rho(x, yv)[0]
+    null = np.empty(n)
+    for b in range(n):
+        ys = yv.copy()
+        ys[idx] = yv[idx[rng2.permutation(len(sites))]]
+        null[b] = strat_rho(x, ys)[0]
+    return r0, float((np.abs(null) >= abs(r0) - 1e-12).mean())
+
+
+for name, x in (("GP", GP), ("AP+BP", AP + BP), ("COHESION", COH)):
+    r0, pv = site_perm(x, y)
+    p(f"  {name}: season-stratified mean rho {r0:+.3f}, permutation p {pv:.3f}")
+r0, pv = site_perm(GP, GP + np.random.default_rng(1).normal(0, 5, len(GP)))
+p(f"  POSITIVE CONTROL, score built from GP plus noise: mean rho {r0:+.3f}, permutation p {pv:.3f} (must be < 0.01: {pv < 0.01})")
 open(f"{out}/t2_summary.txt", "w").write("\n".join(L) + "\n")
 print("\n".join(L))

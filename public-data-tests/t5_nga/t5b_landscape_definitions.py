@@ -1,4 +1,4 @@
-"""P57 test 5b (run 2026-12-12x c57), POST HOC, labelled as such: how much the Dutch 1640-1680 landscape frame J
+"""P57 test 5b, POST HOC, labelled as such: how much the Dutch 1640-1680 landscape frame J
 depends on which metadata field defines "landscape". Written after t5_nga_frame.py returned NO-GO (J = 10 under
 the pre-stated Theme-term rule). It does not change that verdict; it measures the eligibility sensitivity that
 Proposition 4's closing remark names ("changing eligibility ... changes the denominator").

@@ -27,3 +27,8 @@ detector threshold edit (drop trees scored below 0.5): N changed in 261 of 298; 
 controls on real paintings with N>=2:
   pixel shuffle (same C kept: True): region count median real 8 vs shuffled 95333; LP median real 0.0691 vs shuffled 0.0000; shuffled LP below real in 279 of 279
   random toroidal shift of each tree: D median real 0.500 vs shifted 0.571; D>=0.50 real 153 vs shifted 169 of 279
+
+extra counts for statements in the paper:
+  collections of the 298 paintings with N>=1, three largest: Statens Museum for Kunst 83; National Gallery 58; Yale Center for British Art 22
+  one-pixel flips of D>=0.50: inward only 53, outward only 37, both 0, either 90
+  one-pixel rise of at least 0.01 of the picture: 11 of 107 pictures of at most 1,000,000 pixels, 10 of 191 larger pictures

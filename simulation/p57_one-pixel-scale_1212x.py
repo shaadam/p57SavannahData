@@ -15,7 +15,7 @@ Parts (each with a control that must fire):
      de-duplicated) must mismatch.  Wrong-variant control: under eight-neighbour adjacency the peak must
      fall outside [0.55, 0.65], the four-neighbour window.
   D  real masks: gain1 per painting from public-data-tests/t1_chcaa/out/t1_per_painting.jsonl (rerun
-     identical, run 2026-12-12x), summarised beside A to C.
+     identical), summarised beside A to C.
 Seeds fixed.  Interpreter: /usr/local/bin/python3 (Python 3.11.3, numpy 2.4.6, scipy 1.17.1).
 Usage: python3 -I p57_one-pixel-scale_1212x.py <repo> <outjson>
 """
@@ -140,10 +140,10 @@ for n, R in ((64, 1000), (128, 1000), (256, 1000)):
     pk4, pk8 = float(ps[int(np.argmax(m4))]), float(ps[int(np.argmax(m8))])
     rand[n] = dict(reps=R, ps=ps.tolist(), mean4=m4.tolist(), se4=(g4.std(0, ddof=1) / np.sqrt(R)).tolist(),
                    mean8=m8.tolist(), peak4=pk4, peak8=pk8, max_mean4=float(m4.max()),
-                   at045=float(m4[np.argmin(abs(ps - 0.44))]), at080=float(m4[np.argmin(abs(ps - 0.80))]))
+                   at044=float(m4[np.argmin(abs(ps - 0.44))]), at080=float(m4[np.argmin(abs(ps - 0.80))]))
     print(f"C random n={n} reps={R}: four-neighbour mean rise peaks at p={pk4:.2f} with {m4.max():.4f} of the picture "
           f"(standard error {rand[n]['se4'][int(np.argmax(m4))]:.4f}) "
-          f"(at p=0.44: {rand[n]['at045']:.5f}; at p=0.80: {rand[n]['at080']:.5f}); "
+          f"(at p=0.44: {rand[n]['at044']:.5f}; at p=0.80: {rand[n]['at080']:.5f}); "
           f"CONTROL eight-neighbour peak p={pk8:.2f} outside [0.55,0.65]: {not (0.55 <= pk8 <= 0.65)}")
 print(f"  cross-code: t1 logic vs round-2 analyse() mismatches {mism} of {total} masks (must be 0); "
       f"CONTROL planted no-dedup error mismatches {planted_mism} of {total} (must be > 0)")
